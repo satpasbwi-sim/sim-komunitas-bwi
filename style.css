@@ -113,7 +113,7 @@ html[data-versi="B"][data-theme="dark"] {
 
 /* ================= DASAR ================= */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 136px; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 108px; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--latar);
@@ -144,12 +144,12 @@ p { margin-top: 0; }
   color: #fff;
   padding-top: env(safe-area-inset-top);
   border-bottom: 1px solid rgba(255, 255, 255, .1);
-  box-shadow: 0 4px 20px rgba(15, 23, 42, .14);
+  box-shadow: 0 3px 16px rgba(15, 23, 42, .12);
 }
 .atas::after {
   content: "";
   display: block;
-  height: 2.5px;
+  height: 2px;
   background: linear-gradient(90deg, transparent, var(--emas), var(--emas-cerah), var(--emas), transparent);
   opacity: .85;
 }
@@ -157,35 +157,36 @@ p { margin-top: 0; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding-top: 12px;
-  padding-bottom: 10px;
+  gap: 10px;
+  padding-top: 7px;
+  padding-bottom: 6px;
 }
+.atas .logo { width: 27px; height: 29px; }
 .merek {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 8px;
   color: inherit;
   text-decoration: none;
   min-width: 0;
 }
 .merek span { display: flex; flex-direction: column; min-width: 0; }
-.merek b { font-size: 1.05rem; font-weight: 800; line-height: 1.15; letter-spacing: -.01em; }
-.merek small { font-size: .76rem; opacity: .82; line-height: 1.25; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.merek b { font-size: .88rem; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; }
+.merek small { font-size: .67rem; opacity: .78; line-height: 1.2; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.atas-aksi { display: flex; align-items: center; gap: 8px; flex: none; }
+.atas-aksi { display: flex; align-items: center; gap: 6px; flex: none; }
 .tombol-atas {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 36px;
-  padding: 0 13px;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, .24);
-  background: rgba(255, 255, 255, .09);
+  border: 1px solid rgba(255, 255, 255, .22);
+  background: rgba(255, 255, 255, .08);
   color: #fff;
   font: inherit;
-  font-size: .82rem;
+  font-size: .73rem;
   font-weight: 700;
   cursor: pointer;
   transition: background .18s, border-color .18s;
@@ -196,56 +197,56 @@ p { margin-top: 0; }
   color: #151a24;
   border: 0;
   border-radius: 999px;
-  padding: 0 13px;
-  height: 36px;
+  padding: 0 10px;
+  height: 28px;
   font: inherit;
   font-weight: 800;
-  font-size: .82rem;
+  font-size: .73rem;
   cursor: pointer;
 }
 .tema {
   display: grid;
   place-items: center;
-  background: rgba(255, 255, 255, .1);
+  background: rgba(255, 255, 255, .09);
   color: #fff;
   border: 1px solid rgba(255, 255, 255, .18);
   border-radius: 999px;
-  width: 36px;
-  height: 36px;
-  font-size: 1rem;
+  width: 28px;
+  height: 28px;
+  font-size: .85rem;
   cursor: pointer;
   transition: background .18s;
 }
 .tema:hover, .tema:focus-visible { background: rgba(255, 255, 255, .2); outline: none; }
 
-/* Navigasi utama: proporsional & lega di desktop, simetris 4x2 rapi tanpa terpotong di HP */
+/* Navigasi utama: ramping & proporsional di desktop, ringkas 4x2 di HP */
 .menu {
   display: flex;
   flex-wrap: nowrap;
-  gap: 6px;
-  padding-bottom: 11px;
+  gap: 5px;
+  padding-bottom: 7px;
 }
 .menu a {
   flex: 1 1 auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  min-height: 38px;
-  padding: 6px 10px;
-  border-radius: 10px;
+  gap: 4px;
+  min-height: 30px;
+  padding: 4px 8px;
+  border-radius: 8px;
   background: rgba(255, 255, 255, .07);
   border: 1px solid rgba(255, 255, 255, .08);
   color: rgba(255, 255, 255, .92);
   text-decoration: none;
-  font-size: .82rem;
+  font-size: .74rem;
   font-weight: 600;
-  line-height: 1.18;
+  line-height: 1.15;
   text-align: center;
   white-space: nowrap;
   transition: background .18s, color .18s, border-color .18s;
 }
-.menu a span:first-child { font-size: .95rem; flex: none; }
+.menu a span:first-child { font-size: .82rem; flex: none; }
 .menu a:hover, .menu a:focus-visible {
   background: rgba(255, 255, 255, .16);
   border-color: rgba(255, 255, 255, .22);
@@ -263,32 +264,37 @@ p { margin-top: 0; }
   .menu {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
+    gap: 4px;
   }
   .menu a {
-    padding: 7px 6px;
-    font-size: .78rem;
-    min-height: 38px;
-    gap: 5px;
+    padding: 4px 5px;
+    font-size: .71rem;
+    min-height: 30px;
+    gap: 4px;
   }
 }
 @media (max-width: 600px) {
   .wrap { padding: 0 14px; }
+  .atas-isi { padding-top: 6px; padding-bottom: 5px; }
+  .atas .logo { width: 24px; height: 26px; }
+  .merek b { font-size: .82rem; }
+  .merek small { font-size: .63rem; }
   .teks-atas { display: none; }
-  .tombol-atas { width: 36px; padding: 0; justify-content: center; font-size: .95rem; }
-  .menu { gap: 5px; }
+  .tombol-atas { width: 27px; height: 27px; padding: 0; justify-content: center; font-size: .82rem; }
+  .tema { width: 27px; height: 27px; font-size: .8rem; }
+  .menu { gap: 4px; padding-bottom: 6px; }
   .menu a {
     flex-direction: column;
-    gap: 3px;
-    padding: 7px 4px;
-    min-height: 50px;
-    font-size: .71rem;
-    line-height: 1.15;
+    gap: 2px;
+    padding: 4px 2px;
+    min-height: 36px;
+    font-size: .62rem;
+    line-height: 1.1;
     white-space: normal;
     overflow: hidden;
-    border-radius: 10px;
+    border-radius: 7px;
   }
-  .menu a span:first-child { font-size: 1rem; line-height: 1; }
+  .menu a span:first-child { font-size: .82rem; line-height: 1; }
 }
 
 /* ================= CHIP / LABEL ================= */
@@ -952,7 +958,7 @@ legend { font-weight: 700; font-size: .94rem; margin-bottom: 8px; }
 .samping-aksi { display: grid; gap: 8px; margin-top: 14px; }
 .samping-aksi .tombol { width: 100%; }
 .layanan-b { margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; background: var(--hijau-muda); font-size: .9rem; }
-@media (min-width: 861px) { .usulan-samping { position: sticky; top: 130px; } }
+@media (min-width: 861px) { .usulan-samping { position: sticky; top: 100px; } }
 @media (max-width: 860px) { .usulan-isi { grid-template-columns: 1fr; } .usulan-samping { order: -1; } }
 @media (max-width: 640px) { .usulan-langkah { grid-template-columns: 1fr; gap: 8px; } }
 
