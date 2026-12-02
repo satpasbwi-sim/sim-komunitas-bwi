@@ -76,8 +76,30 @@
   document.querySelectorAll('[data-panel]').forEach(function (sec) {
     if (sec.getAttribute('data-panel') === 'beranda' || !sec.id) return;
     var w = sec.querySelector('.wrap');
-    if (w) w.insertBefore(h('a', { class: 'kembali', href: '#beranda' }, '← Beranda'), w.firstChild);
+    if (w) w.insertBefore(h('a', { class: 'kembali', href: '#beranda' }, '← Kembali ke Beranda'), w.firstChild);
   });
+
+  // ---- pengelola pop-up terpadu --------------------------------------------
+  function bukaDialog(d) {
+    if (!d || d.open) return;
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+    document.documentElement.classList.add('kunci-gulir');
+  }
+  function tutupDialog(d) {
+    if (!d) return;
+    if (d.close) d.close(); else d.removeAttribute('open');
+    if (!document.querySelector('dialog[open]')) document.documentElement.classList.remove('kunci-gulir');
+  }
+  function pasangDialog(d, selTutup) {
+    if (!d) return;
+    d.addEventListener('close', function () {
+      if (!document.querySelector('dialog[open]')) document.documentElement.classList.remove('kunci-gulir');
+    });
+    d.addEventListener('click', function (e) { if (e.target === d) tutupDialog(d); });
+    if (selTutup) {
+      d.querySelectorAll(selTutup).forEach(function (b) { b.addEventListener('click', function () { tutupDialog(d); }); });
+    }
+  }
   // "Cara ikut" di Beranda: salinan daftar langkah dari bagian ALUR (satu sumber isi, tampil juga di Jadwal)
   (function () {
     var tujuan = $('#caraIkut'), judul = document.querySelector('.alur-judul');
@@ -253,9 +275,7 @@
     if (j.status === 'segera') kq.appendChild(h('p', { class: 'kj-segera' }, '📣 Jadwal baru disetujui. Pendaftaran segera dibuka — pantau halaman ini atau tekan "Ingatkan saya".'));
     var aksi = $('.kj-aksi', node);
     if (j.status === 'buka') {
-      aksi.appendChild(VERSI === 'B'
-        ? h('button', { class: 'tombol kecil', type: 'button', 'aria-expanded': 'false', onclick: function () { cekSebelumDaftar(j, node, this); } }, '📝 Daftar sekarang')
-        : h('a', { class: 'tombol kecil', href: K.FORM_URL, target: '_blank', rel: 'noopener' }, '📝 Daftar sekarang'));
+      aksi.appendChild(h('button', { class: 'tombol kecil', type: 'button', 'aria-haspopup': 'dialog', onclick: function () { bukaPopDaftar(j); } }, '📝 Daftar sekarang'));
     }
     if (j.status !== 'selesai' && beda <= 1 && VERSI === 'A' && j.layanan !== 'perpanjangan') {
       aksi.appendChild(h('a', { class: 'tombol kecil garis', href: K.BUKTI_URL + encodeURIComponent(j.kode) + '&tgl=' + j.tanggal }, '📤 Kirim bukti teori'));
@@ -265,7 +285,7 @@
     }
     if (j.status !== 'selesai') {
       aksi.appendChild(h('a', { class: 'tombol kecil garis', href: tautanKalender(j), target: '_blank', rel: 'noopener' }, '🗓️ Ingatkan saya'));
-      aksi.appendChild(h('button', { class: 'tombol kecil garis', type: 'button', onclick: function () { bagikan(j); } }, '↗ Bagikan'));
+      aksi.appendChild(h('button', { class: 'tombol kecil garis', type: 'button', 'aria-haspopup': 'dialog', onclick: function () { bagikan(j); } }, '↗ Bagikan'));
     }
     return node;
   }
@@ -288,8 +308,8 @@
     var kini = hariIni(), lok = jadwalTerkini.filter(function (j) { return j.tanggal === kini && j.status !== 'selesai'; })[0];
     $('#pbKirim').href = K.BUKTI_URL + (lok ? encodeURIComponent(lok.kode) + '&tgl=' + lok.tanggal : 'SIMLING');
     $('#pbLokasi').hidden = !lok;
-    if (lok) $('#pbLokasi').textContent = '📍 Hari ini: ' + lok.nama + ' (' + (lok.mulai || '08:00') + '–' + (lok.selesai || '15:00') + ' WIB)';
-    if (popBukti.showModal) popBukti.showModal(); else popBukti.setAttribute('open', '');
+    if (lok) $('#pbLokasi').textContent = '📍 Layanan Hari Ini: ' + lok.nama + ' (' + (lok.mulai || '08:00') + '–' + (lok.selesai || '15:00') + ' WIB)';
+    bukaDialog(popBukti);
   }
   // tombol tetap "Kirim bukti ujian teori" (Beranda, menu, Jadwal, Latihan Teori) & tautan langsung …/#bukti
   document.addEventListener('click', function (e) {
@@ -300,10 +320,105 @@
     try { history.replaceState(null, '', '#beranda'); } catch (e) { /* browser lama */ }
     setTimeout(bukaPopBukti, 600);
   }
+  pasangDialog(popBukti, '[data-tutup-bukti]');
   if (popBukti) {
-    popBukti.querySelectorAll('[data-tutup-bukti]').forEach(function (b) { b.addEventListener('click', function () { popBukti.close(); }); });
-    $('#pbKirim').addEventListener('click', function () { popBukti.close(); });
-    popBukti.addEventListener('click', function (e) { if (e.target === popBukti) popBukti.close(); });
+    $('#pbKirim').addEventListener('click', function () { tutupDialog(popBukti); });
+  }
+
+  // ---- pop-up Panduan Singkat & Arti Istilah --------------------------------
+  var popPanduan = $('#popPanduan');
+  pasangDialog(popPanduan, '[data-tutup-panduan]');
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-buka-panduan]');
+    if (t) { e.preventDefault(); bukaDialog(popPanduan); }
+  });
+
+  // ---- pop-up Persiapan Sebelum Daftar (Versi A & Versi B) ------------------
+  var popDaftar = $('#popDaftar'), pdIsi = $('#pdIsi');
+  pasangDialog(popDaftar, '[data-tutup-daftar]');
+
+  function bukaPopDaftar(j) {
+    if (!popDaftar || !pdIsi) { window.open(K.FORM_URL, '_blank', 'noopener'); return; }
+    var infoWaktu = j.tanggal
+      ? tglPanjang(j.tanggal) + ' · ' + (j.mulai || '08:00') + '–' + (j.selesai || '15:00') + ' WIB'
+      : 'Tanggal layanan diumumkan menyusul';
+    var perpanjanganSaja = VERSI === 'B' || j.layanan === 'perpanjangan';
+
+    if (perpanjanganSaja && j.tanggal) {
+      $('#pdKode').textContent = 'Khusus Perpanjangan';
+      $('#pdJudul').textContent = 'Cek Masa Berlaku SIM Lama';
+      $('#pdSub').textContent = 'Pastikan SIM masih berlaku pada hari layanan';
+
+      var isian = h('input', { type: 'date', name: 'berlaku' });
+      isian.value = ambil('berlaku_sim', '');
+      var hasil = h('div', { 'aria-live': 'polite' });
+      var periksa = function () {
+        var berlaku = isian.value;
+        if (!berlaku) {
+          hasil.replaceChildren(h('div', { class: 'hasil gagal' }, 'Isi tanggal masa berlaku SIM lama terlebih dahulu (tertera di kartu SIM).'));
+          isian.focus();
+          return;
+        }
+        simpan('berlaku_sim', berlaku);
+        if (berlaku < j.tanggal) {
+          hasil.replaceChildren(h('div', { class: 'hasil awas' },
+            h('h3', null, 'SIM tidak berlaku lagi pada hari layanan'),
+            h('p', { class: 'kecil' }, 'SIM lama berlaku sampai ' + tglPanjang(berlaku) + ', sedangkan layanan di ' + j.nama + ' pada ' + tglPanjang(j.tanggal) +
+              '. SIM yang lewat masa berlaku harus diajukan sebagai SIM Baru (ikut ujian teori & praktik).'),
+            h('div', { class: 'baris-aksi' },
+              h('a', { class: 'tombol kecil', href: lokasiVersi('A', '#jadwal') }, '🔄 Daftar SIM Baru'),
+              h('a', { class: 'tombol kecil garis', href: lokasiVersi('A', '#teori') }, '📘 Latihan Teori'))));
+          return;
+        }
+        hasil.replaceChildren(h('div', { class: 'hasil ok' },
+          h('h3', null, '✅ SIM Anda bisa diperpanjang'),
+          h('p', { class: 'kecil' }, 'SIM berlaku s/d ' + tglPanjang(berlaku) + '. Di formulir nanti, pilih jenis permohonan ', h('b', null, 'Perpanjangan'), ' dan lokasi ', h('b', null, j.nama), '.'),
+          h('div', { class: 'baris-aksi' },
+            h('a', { class: 'tombol penuh', href: K.FORM_URL, target: '_blank', rel: 'noopener', onclick: function () { tutupDialog(popDaftar); } }, '📝 Buka Formulir Pendaftaran ↗'))));
+      };
+
+      pdIsi.replaceChildren(
+        h('p', { class: 'pp-sorot' }, '📍 ' + j.nama + ' · ' + infoWaktu),
+        h('p', { class: 'pp-ringkasan' }, 'Perpanjangan SIM hanya berlaku jika masa berlaku SIM lama belum habis pada hari layanan.'),
+        h('label', { class: 'isian' }, 'Berlaku sampai (lihat kartu SIM lama)', isian),
+        h('div', { class: 'pp-bawah' },
+          h('button', { class: 'tombol besar penuh', type: 'button', onclick: periksa }, '✅ Periksa & Lanjut'),
+          h('button', { class: 'tombol garis penuh', type: 'button', onclick: function () { tutupDialog(popDaftar); } }, 'Batal')),
+        hasil
+      );
+      bukaDialog(popDaftar);
+      setTimeout(function () { isian.focus(); }, 60);
+      return;
+    }
+
+    $('#pdKode').textContent = perpanjanganSaja ? 'Persiapan Perpanjangan' : 'Persiapan Pendaftaran';
+    $('#pdJudul').textContent = 'Siap Mendaftar di ' + j.nama + '?';
+    $('#pdSub').textContent = 'Pastikan 3 hal penting berikut sebelum mengisi formulir';
+
+    var langkah = perpanjanganSaja
+      ? [
+          ['SIM lama masih berlaku', 'Bawa KTP-el asli, SIM lama asli, dan BPJS Kesehatan (JKN) aktif di hari layanan.'],
+          ['Gunakan nomor WhatsApp aktif', 'Dipakai petugas untuk informasi jadwal dan pengumuman layanan.'],
+          ['Pendaftaran 100% gratis', 'Biaya resmi PNBP hanya dibayar di loket resmi / BRIVA saat layanan.']
+        ]
+      : [
+          ['Usia min. 17 tahun & punya KTP-el', 'KTP-el asli wajib dibawa saat hari layanan (bukan fotokopi).'],
+          ['Gunakan nomor WhatsApp aktif', 'Dipakai untuk info jadwal dan mengirim bukti hasil ujian teori.'],
+          ['Pendaftaran 100% gratis', 'Biaya resmi PNBP hanya dibayar di loket resmi / BRIVA, bukan ke perorangan.']
+        ];
+
+    pdIsi.replaceChildren(
+      h('p', { class: 'pp-sorot' }, '📍 ' + j.nama + ' · ' + infoWaktu),
+      h('ol', { class: 'pp-langkah' }, langkah.map(function (item, idx) {
+        return h('li', null,
+          h('span', { class: 'pp-no' }, String(idx + 1)),
+          h('div', null, h('b', null, item[0]), h('small', null, item[1])));
+      })),
+      h('div', { class: 'pp-bawah' },
+        h('a', { class: 'tombol besar penuh', href: K.FORM_URL, target: '_blank', rel: 'noopener', onclick: function () { tutupDialog(popDaftar); } }, '📝 Lanjut ke Formulir Pendaftaran ↗'),
+        h('a', { class: 'tombol garis penuh', href: '#syarat', onclick: function () { tutupDialog(popDaftar); } }, '✅ Cek Syarat & Biaya Dulu'))
+    );
+    bukaDialog(popDaftar);
   }
 
   /** Kartu lokasi yang tanggalnya belum diumumkan: tanpa kuota & hitung mundur, pendaftaran lewat formulir. */
@@ -326,46 +441,8 @@
       return node;
     }
     $('.kj-kuota', node).appendChild(h('p', { class: 'kj-segera' }, '📣 Pendaftaran sudah dibuka: tekan Daftar sekarang dan isi formulir. Setelah tanggal ditetapkan, datanglah ke lokasi membawa KTP-el asli.'));
-    $('.kj-aksi', node).appendChild(h('a', { class: 'tombol kecil', href: K.FORM_URL, target: '_blank', rel: 'noopener' }, '📝 Daftar sekarang'));
+    $('.kj-aksi', node).appendChild(h('button', { class: 'tombol kecil', type: 'button', 'aria-haspopup': 'dialog', onclick: function () { bukaPopDaftar(j); } }, '📝 Daftar sekarang'));
     return node;
-  }
-
-  /**
-   * Versi Perpanjangan: sebelum membuka formulir, minta masa berlaku SIM lama. SIM yang habis sebelum hari layanan
-   * tidak bisa diperpanjang (patokan sama dengan script kuota) → diarahkan ke SIM Baru di Versi A.
-   */
-  function cekSebelumDaftar(j, node, tombol) {
-    var ada = $('.kj-cek', node);
-    if (ada) { ada.remove(); tombol.setAttribute('aria-expanded', 'false'); return; }
-    tombol.setAttribute('aria-expanded', 'true');
-    var isian = h('input', { type: 'date', name: 'berlaku' });
-    isian.value = ambil('berlaku_sim', '');
-    var hasil = h('div', { 'aria-live': 'polite' });
-    var lanjut = function () {
-      var berlaku = isian.value;
-      if (!berlaku) { hasil.replaceChildren(h('div', { class: 'hasil gagal' }, 'Isi tanggal masa berlaku SIM lama (tertera di kartu SIM).')); isian.focus(); return; }
-      simpan('berlaku_sim', berlaku);
-      if (berlaku < j.tanggal) {
-        hasil.replaceChildren(h('div', { class: 'hasil awas' },
-          h('h3', null, 'SIM tidak berlaku lagi pada hari layanan'),
-          h('p', null, 'SIM lama berlaku sampai ' + tglPanjang(berlaku) + ', sedangkan layanan di ' + j.nama + ' pada ' + tglPanjang(j.tanggal) +
-            '. SIM yang sudah lewat masa berlaku tidak bisa diperpanjang: daftarlah sebagai SIM Baru dan ikuti ujian teori & praktik.'),
-          h('div', { class: 'baris-aksi' },
-            h('a', { class: 'tombol kecil', href: lokasiVersi('A', '#jadwal') }, '🔄 Daftar SIM Baru'),
-            h('a', { class: 'tombol kecil garis', href: lokasiVersi('A', '#teori') }, '📘 Latihan teori'))));
-        return;
-      }
-      hasil.replaceChildren(h('div', { class: 'hasil ok' },
-        h('p', null, '✅ SIM masih berlaku pada hari layanan (s/d ' + tglPanjang(berlaku) + '). Di formulir, pilih jenis permohonan ', h('b', null, 'Perpanjangan'), '.'),
-        h('a', { class: 'tombol kecil', href: K.FORM_URL, target: '_blank', rel: 'noopener' }, '📝 Buka formulir pendaftaran')));
-    };
-    var kotak = h('div', { class: 'panel kj-cek' },
-      h('p', null, h('b', null, 'Cek dulu masa berlaku SIM lama'), h('br'), h('small', { class: 'redup' }, 'Perpanjangan hanya untuk SIM yang masih berlaku pada hari layanan (' + tglPanjang(j.tanggal) + ').')),
-      h('label', { class: 'isian' }, 'Berlaku sampai (lihat kartu SIM)', isian),
-      h('button', { class: 'tombol kecil', type: 'button', onclick: lanjut }, 'Lanjut'),
-      hasil);
-    node.insertBefore(kotak, $('.kj-aksi', node));
-    isian.focus();
   }
 
   function tautanKalender(j) {
@@ -378,16 +455,50 @@
       '&details=' + encodeURIComponent(detail);
   }
 
+  // ---- pop-up Bagikan Jadwal ------------------------------------------------
+  var popBagikan = $('#popBagikan');
+  pasangDialog(popBagikan, '[data-tutup-bagikan]');
+  var teksBagikanAktif = '';
+  if (popBagikan) {
+    $('#pbgSalin').addEventListener('click', function () {
+      var btn = this;
+      var selesaiSalin = function () {
+        btn.textContent = '✅ Teks & tautan tersalin!';
+        setTimeout(function () { btn.textContent = '📋 Salin Teks & Tautan'; }, 2400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(teksBagikanAktif).then(selesaiSalin).catch(function () {});
+      } else {
+        var ta = h('textarea', null, teksBagikanAktif);
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); selesaiSalin(); } catch (e) {}
+        ta.remove();
+      }
+    });
+  }
+
   function bagikan(j) {
-    var teks = 'SIM Komunitas di ' + j.nama + ' – ' + tglPanjang(j.tanggal) + '. Cek sisa kuota & daftar: ' + location.href.split('#')[0] + '#jadwal';
-    if (navigator.share) navigator.share({ title: 'SIM Komunitas Banyuwangi', text: teks }).catch(function () {});
-    else window.open('https://wa.me/?text=' + encodeURIComponent(teks), '_blank', 'noopener');
+    var teks = 'Info SIM Komunitas Satpas Polresta Banyuwangi\n📍 ' + j.nama + '\n📅 ' + tglPanjang(j.tanggal) + ' (' + (j.mulai || '08:00') + '–' + (j.selesai || '15:00') + ' WIB)\n\nCek sisa kuota & daftar gratis di:\n' + location.href.split('#')[0] + '#jadwal';
+    if (navigator.share) {
+      navigator.share({ title: 'SIM Komunitas Banyuwangi', text: teks }).catch(function () {});
+      return;
+    }
+    teksBagikanAktif = teks;
+    if (popBagikan) {
+      $('#pbgSub').textContent = j.nama + ' · ' + tglPanjang(j.tanggal);
+      $('#pbgTeks').textContent = teks;
+      $('#pbgWa').href = 'https://wa.me/?text=' + encodeURIComponent(teks);
+      $('#pbgSalin').textContent = '📋 Salin Teks & Tautan';
+      bukaDialog(popBagikan);
+    } else {
+      window.open('https://wa.me/?text=' + encodeURIComponent(teks), '_blank', 'noopener');
+    }
   }
 
   muatJadwal();
 
-  // jadwal tidak dimuat ulang selama kotak cek masa berlaku terbuka (isiannya akan hilang)
-  setInterval(function () { if (!document.hidden && !$('.kj-cek')) muatJadwal(); }, 120000);
+  // jadwal tidak dimuat ulang selama ada pop-up yang sedang terbuka
+  setInterval(function () { if (!document.hidden && !document.querySelector('dialog[open]')) muatJadwal(); }, 120000);
 
   // =========================================================================
   // 2. CEK SYARAT
@@ -884,7 +995,7 @@
         h('p', null, k.skor >= 7 ? '🎉 Bagus! Anda sudah paham aturan lulus ujian praktik.' : '📚 Baca lagi syarat lulus dan kesalahan yang sering terjadi, lalu coba kembali.'),
         h('div', { class: 'pp-aksi' },
           h('button', { type: 'button', class: 'tombol kecil', onclick: mulaiKuisPraktik }, '↻ Ulangi kuis'),
-          h('button', { type: 'button', class: 'tombol kecil garis', onclick: function () { pop.close(); isiPraktik(golAktif); } }, '📖 Kembali ke materi'))));
+          h('button', { type: 'button', class: 'tombol kecil garis', onclick: function () { tutupDialog(pop); isiPraktik(golAktif); } }, '📖 Kembali ke materi'))));
       return;
     }
     var s = k.soal[k.i], ket = h('div', { class: 'pp-ket' });
@@ -894,25 +1005,27 @@
         var benar = o[0] === s[0]; if (benar) k.skor++;
         opsi.querySelectorAll('button').forEach(function (b, i) { b.disabled = true; if ([true, false][i] === s[0]) b.classList.add('benar'); });
         if (!benar) this.classList.add('salah');
-        ket.replaceChildren(h('p', null, h('b', null, benar ? '✅ Benar! ' : '❌ Kurang tepat. '), 'Jawabannya ', h('b', null, s[0] ? 'lulus' : 'gagal'), '. ' + s[2]),
-          h('button', { type: 'button', class: 'tombol kecil', onclick: function () { k.i++; tanyaPraktik(); } }, k.i + 1 < k.soal.length ? 'Soal berikutnya →' : 'Lihat skor'));
+        ket.replaceChildren(
+          h('div', { class: 'pp-ket-kotak ' + (benar ? 'benar' : 'salah') },
+            h('b', null, benar ? '✅ Benar! ' : '❌ Kurang tepat. '),
+            'Jawabannya ', h('b', null, s[0] ? 'LULUS' : 'GAGAL'), '. ', s[2]),
+          h('button', { type: 'button', class: 'tombol penuh', onclick: function () { k.i++; tanyaPraktik(); } }, k.i + 1 < k.soal.length ? 'Soal Berikutnya →' : 'Lihat Skor Akhir'));
         ket.querySelector('button').focus();
       } }, o[1]));
     });
-    var bar = h('i'); bar.style.width = (k.i / k.soal.length * 100) + '%';
+    var bar = h('i'); bar.style.width = ((k.i + 1) / k.soal.length * 100) + '%';
     w.replaceChildren(h('div', { class: 'pp-kuis' }, h('div', { class: 'progres' }, bar), h('p', { class: 'soal-no' }, 'Soal ' + (k.i + 1) + ' dari ' + k.soal.length),
       h('p', { class: 'soal-q' }, s[1]), opsi, ket));
   }
   function bukaKuisPraktik() {
+    $('#ppIkon').textContent = golAktif === 'C' ? '🏍️' : '🚗';
+    $('#ppKode').textContent = 'Latihan Praktik SIM ' + golAktif;
     $('#ppJudul').textContent = 'Kuis Ujian Praktik SIM ' + golAktif;
-    $('#ppSub').textContent = (golAktif === 'C' ? '🏍️ Motor · sirkuit huruf S' : '🚗 Mobil · 5 materi lapangan uji') + ' · lulus atau gagal?';
+    $('#ppSub').textContent = (golAktif === 'C' ? 'Sirkuit huruf S · Sepeda Motor' : '5 materi lapangan uji · Mobil') + ' — tebak lulus atau gagal';
     mulaiKuisPraktik();
-    if (pop.showModal) pop.showModal(); else pop.setAttribute('open', '');
-    document.documentElement.classList.add('kunci-gulir');
+    bukaDialog(pop);
   }
-  pop.addEventListener('close', function () { document.documentElement.classList.remove('kunci-gulir'); });
-  pop.addEventListener('click', function (e) { if (e.target === pop) pop.close(); });   // klik di luar kotak
-  pop.querySelectorAll('[data-tutup-praktik]').forEach(function (b) { b.addEventListener('click', function () { pop.close(); }); });
+  pasangDialog(pop, '[data-tutup-praktik]');
   document.querySelectorAll('#praktikTab button').forEach(function (b) { b.addEventListener('click', function () { isiPraktik(b.getAttribute('data-gol')); }); });
   isiPraktik('C');
 })();

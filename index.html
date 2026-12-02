@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SIM Komunitas Banyuwangi</title>
 <meta name="description" content="Jadwal, sisa kuota, cek status pendaftaran, cek syarat, dan latihan ujian teori SIM Komunitas Satpas Polresta Banyuwangi.">
-<meta name="theme-color" content="#1f3864">
+<meta name="theme-color" content="#13294b">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SIM Komunitas">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:title" content="SIM Komunitas Banyuwangi">
-<meta property="og:description" content="SIM datang ke pesantren, kampus, sekolah & desa. Cek jadwal, sisa kuota, dan status pendaftaran Anda.">
+<meta property="og:description" content="SIM datang ke pesantren, kampus, sekolah &amp; desa. Cek jadwal, sisa kuota, dan status pendaftaran Anda.">
 <meta property="og:image" content="https://satpasbwi-sim.github.io/sim-komunitas-bwi/img/og-sampul.jpg">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://satpasbwi-sim.github.io; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="img/ikon-192.png">
@@ -19,7 +19,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <script src="versi.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -28,43 +28,51 @@
 <header class="atas">
   <div class="wrap atas-isi">
     <a class="merek" href="#beranda" aria-label="SIM Komunitas – kembali ke Beranda">
-      <img src="img/logo-lantas-baru.webp" alt="" width="37" height="40" class="logo">
-      <span><b>SIM Komunitas</b><small>Satpas Polresta Banyuwangi</small></span>
+      <img src="img/logo-lantas-baru.webp" alt="" width="36" height="39" class="logo">
+      <span>
+        <b>SIM Komunitas</b>
+        <small>Satpas Polresta Banyuwangi</small>
+      </span>
     </a>
-    <button type="button" class="pasang-atas" id="tombolPasangAtas" hidden>📲 Pasang</button>
-    <button type="button" class="tema" id="tombolTema" aria-label="Ganti mode terang/gelap">🌓</button>
+    <div class="atas-aksi">
+      <button type="button" class="tombol-atas" data-buka-panduan aria-haspopup="dialog" aria-label="Buka panduan singkat dan arti istilah">
+        <span aria-hidden="true">?</span><span class="teks-atas">Panduan</span>
+      </button>
+      <button type="button" class="pasang-atas" id="tombolPasangAtas" hidden>📲 Pasang</button>
+      <button type="button" class="tema" id="tombolTema" aria-label="Ganti mode terang/gelap" title="Ganti mode terang/gelap">🌓</button>
+    </div>
   </div>
   <nav class="wrap menu" aria-label="Menu utama">
-    <a href="#jadwal"><span aria-hidden="true">📅</span>Jadwal</a>
-    <a href="#syarat"><span aria-hidden="true">✅</span>Cek Syarat</a>
-    <a href="#status"><span aria-hidden="true">🔎</span>Cek Status</a>
-    <a href="#teori" data-hanya="A"><span aria-hidden="true">📝</span>Latihan Teori</a>
-    <a href="#bukti" data-buka-bukti data-hanya="A" aria-haspopup="dialog"><span aria-hidden="true">📤</span>Kirim Bukti</a>
-    <a href="#praktik" data-hanya="A"><span aria-hidden="true">🏍️</span>Latihan Praktik</a>
-    <a href="#usulan"><span aria-hidden="true">📍</span>Usul Lokasi</a>
-    <a href="#tanya"><span aria-hidden="true">💬</span>Tanya Jawab</a>
+    <a href="#jadwal"><span aria-hidden="true">📅</span><span>Jadwal</span></a>
+    <a href="#syarat"><span aria-hidden="true">✅</span><span>Cek Syarat</span></a>
+    <a href="#status"><span aria-hidden="true">🔎</span><span>Cek Status</span></a>
+    <a href="#bukti" data-buka-bukti data-hanya="A" aria-haspopup="dialog"><span aria-hidden="true">📤</span><span>Kirim Bukti</span></a>
+    <a href="#teori" data-hanya="A"><span aria-hidden="true">📝</span><span>Latihan Teori</span></a>
+    <a href="#praktik" data-hanya="A"><span aria-hidden="true">🏍️</span><span>Latihan Praktik</span></a>
+    <a href="#usulan"><span aria-hidden="true">📍</span><span>Usul Lokasi</span></a>
+    <a href="#tanya"><span aria-hidden="true">💬</span><span>Tanya Jawab</span></a>
   </nav>
-  <div class="ticker ticker-atas" role="marquee" aria-label="Info Satpas Polresta Banyuwangi">
-    <div class="ticker-jalur"><div class="ticker-isi"><span class="ti"><b>Satpas Polresta Banyuwangi</b></span><span class="ti"><b>Satpas Polresta Banyuwangi</b></span><span class="ti"><b>Satpas Polresta Banyuwangi</b></span><span class="ti"><b>Satpas Polresta Banyuwangi</b></span></div><div class="ticker-isi" aria-hidden="true"><span class="ti"><b>Satpas Polresta Banyuwangi</b></span><span class="ti"><b>Satpas Polresta Banyuwangi</b></span><span class="ti"><b>Satpas Polresta Banyuwangi</b></span><span class="ti"><b>Satpas Polresta Banyuwangi</b></span></div></div>
-  </div>
 </header>
 
 <main>
   <section class="sampul" id="beranda" data-panel="beranda">
     <div class="wrap sampul-isi">
       <div class="sampul-teks">
-        <p class="eyebrow"><span class="titik"></span><span>SIM Komunitas<span data-hanya="B"> · Khusus Perpanjangan</span> · Satpas Polresta Banyuwangi</span></p>
-        <h1><span class="h1-a"><span data-hanya="A">Urus SIM</span><span data-hanya="B">Perpanjang SIM</span></span> <span class="h1-b">tanpa ke kantor!</span></h1>
-        <p class="lead" data-hanya="A">Petugas datang ke pesantren, kampus, sekolah, dan desa Anda. Daftar dari HP, datang di hari layanan, dan pulang dengan SIM jadi.</p>
-        <p class="lead" data-hanya="B">Perpanjangan SIM A &amp; SIM C dilayani langsung di wilayah Anda. Daftar dari HP, bawa SIM lama yang masih berlaku, tanpa ujian teori dan praktik.</p>
+        <p class="eyebrow"><span class="titik"></span><span>Layanan Resmi Satpas Polresta Banyuwangi<span data-hanya="B"> · Khusus Perpanjangan</span></span></p>
+        <h1>
+          <span data-hanya="A">Urus SIM lebih dekat, <span class="aksen">tanpa ke kantor.</span></span>
+          <span data-hanya="B">Perpanjang SIM lebih dekat, <span class="aksen">tanpa ke kantor.</span></span>
+        </h1>
+        <p class="lead" data-hanya="A">Petugas datang ke pesantren, kampus, sekolah, dan desa Anda. Daftar gratis dari HP, datang di hari layanan, dan SIM langsung dicetak di lokasi.</p>
+        <p class="lead" data-hanya="B">Perpanjangan SIM A &amp; SIM C dilayani langsung di wilayah Anda. Daftar gratis dari HP, bawa SIM lama yang masih berlaku, tanpa ujian teori dan praktik.</p>
         <div class="cta">
-          <a class="tombol besar" href="#jadwal">📝 Lihat jadwal &amp; daftar</a>
-          <a class="tombol besar garis" href="#status">🔎 Cek status saya</a>
+          <a class="tombol besar" href="#jadwal">📅 Lihat Jadwal &amp; Daftar</a>
+          <a class="tombol besar garis" href="#status">🔎 Cek Status Saya</a>
         </div>
 
         <article class="tiket" id="tiket" aria-live="polite">
           <div class="tiket-kiri">
-            <span class="tiket-label">Layanan berikutnya</span>
+            <span class="tiket-label">Jadwal Layanan Berikutnya</span>
             <b class="tiket-nama" id="tiketNama">Memuat jadwal…</b>
             <span class="tiket-tgl" id="tiketTgl"></span>
             <div class="tiket-kuota" id="tiketKuota"></div>
@@ -80,156 +88,174 @@
       <figure class="sampul-gambar">
         <img data-hanya="A" src="img/sampul-lengkap-1000.webp" srcset="img/sampul-lengkap-1000.webp 1000w, img/sampul-lengkap-2000.webp 2000w" sizes="(max-width: 860px) calc(100vw - 32px), 520px" width="2000" height="1116" loading="lazy" decoding="async" alt="Layanan SIM Komunitas lengkap: pendaftaran, foto dan sidik jari, ujian praktik sepeda motor, mobil SIM Keliling, dan petugas menyerahkan SIM kepada warga">
         <img data-hanya="B" src="img/sampul-perpanjangan-1000.webp" srcset="img/sampul-perpanjangan-1000.webp 1000w, img/sampul-perpanjangan-2000.webp 2000w" sizes="(max-width: 860px) calc(100vw - 32px), 520px" width="2000" height="1116" loading="lazy" decoding="async" alt="Layanan perpanjangan SIM Komunitas di balai desa: tenda pendaftaran, foto dan sidik jari, mobil SIM Keliling, dan warga menerima SIM baru">
-        <figcaption><span data-hanya="A">Daftar → tes → ujian → <b>SIM tercetak</b>, semua di lokasi</span><span data-hanya="B">Daftar → tes kesehatan → tes psikologi → registrasi → identifikasi → <b>SIM tercetak</b></span></figcaption>
+        <figcaption><span data-hanya="A">Daftar → Tes Kesehatan &amp; Psikologi → Ujian → <b>SIM Tercetak di Lokasi</b></span><span data-hanya="B">Daftar → Tes Kesehatan &amp; Psikologi → Foto → <b>SIM Tercetak di Lokasi</b></span></figcaption>
       </figure>
     </div>
+
     <div class="wrap">
       <ul class="keunggulan">
-        <li><span>📍</span><b>Semua di lokasi</b><small><span data-hanya="A">Kesehatan, psikologi, ujian, cetak</span><span data-hanya="B">Kesehatan, psikologi, foto, cetak</span></small></li>
-        <li data-hanya="A"><span>📱</span><b>Ujian teori via HP</b><small>Kirim screenshot hasilnya</small></li>
-        <li data-hanya="B"><span>✅</span><b>Tanpa ujian</b><small>Untuk SIM yang masih berlaku</small></li>
-        <li><span>🆓</span><b>Daftar gratis</b><small>Hanya biaya resmi negara (PNBP) di loket</small></li>
-        <li><span>🛡️</span><b>Tanpa calo</b><small>Langsung dilayani petugas</small></li>
+        <li><span class="keung-ikon" aria-hidden="true">📍</span><div><b>Semua di Lokasi</b><small><span data-hanya="A">Tes, ujian, hingga cetak SIM</span><span data-hanya="B">Tes, foto, hingga cetak SIM</span></small></div></li>
+        <li data-hanya="A"><span class="keung-ikon" aria-hidden="true">📱</span><div><b>Ujian Teori di HP</b><small>Kirim screenshot hasil ujian</small></div></li>
+        <li data-hanya="B"><span class="keung-ikon" aria-hidden="true">✅</span><div><b>Tanpa Ujian</b><small>Untuk SIM yang masih berlaku</small></div></li>
+        <li><span class="keung-ikon" aria-hidden="true">🆓</span><div><b>Daftar Gratis</b><small>Hanya bayar PNBP resmi di loket</small></div></li>
+        <li><span class="keung-ikon" aria-hidden="true">🛡️</span><div><b>Tanpa Calo</b><small>Langsung dilayani petugas resmi</small></div></li>
       </ul>
-    </div>
-    <div class="wrap">
+
       <div class="pasang" id="kartuPasang" hidden>
-        <div class="pasang-ikon"><img src="img/ikon-192.png" alt="" width="56" height="56"></div>
+        <div class="pasang-ikon"><img src="img/ikon-192.png" alt="" width="52" height="52"></div>
         <div class="pasang-isi">
-          <b>Pasang SIM Komunitas di HP</b>
-          <p class="kecil" id="pasangTeks">Buka lebih cepat dari layar utama seperti aplikasi, dan tetap bisa melihat jadwal, ketentuan, dan latihan soal saat sinyal lemah.</p>
-          <div class="baris-aksi"><button type="button" class="tombol kecil" id="tombolPasang">📲 Pasang aplikasi</button><button type="button" class="tombol kecil garis" id="tutupPasang">Nanti saja</button></div>
+          <b>Pasang SIM Komunitas di HP Anda</b>
+          <p class="kecil" id="pasangTeks">Buka lebih cepat dari layar utama seperti aplikasi, dan tetap bisa melihat jadwal, syarat, serta latihan soal saat sinyal lemah.</p>
+          <div class="baris-aksi">
+            <button type="button" class="tombol kecil" id="tombolPasang">📲 Pasang aplikasi</button>
+            <button type="button" class="tombol kecil garis" id="tutupPasang">Nanti saja</button>
+          </div>
         </div>
       </div>
+
       <div class="pengumuman" data-pengumuman hidden></div>
-      <!-- Cara ikut: salinan daftar langkah dari bagian ALUR (diisi app.js) supaya pengunjung baru langsung paham urutannya -->
-      <div class="cara-ikut" id="caraIkut"></div>
-      <h2 class="judul-layanan">Pilih layanan</h2>
-      <div class="layanan">
-        <a class="layanan-kartu" href="#jadwal"><span class="lk-ikon">📅</span><b>Jadwal</b><small><span data-hanya="A">Lokasi, tanggal, dan sisa kuota SIM Baru &amp; Perpanjangan. Daftar, kirim bukti teori, dan pasang pengingat.</span><span data-hanya="B">Lokasi, tanggal, dan sisa kuota Perpanjangan. Daftar, petunjuk arah, dan pasang pengingat.</span></small></a>
-        <a class="layanan-kartu" href="#syarat"><span class="lk-ikon">✅</span><b>Cek Syarat</b><small>Cek usia, jenis pendaftaran yang tepat, berkas yang dibawa, biaya resmi, dan unduh ketentuan peserta (PDF).</small></a>
-        <a class="layanan-kartu" href="#status"><span class="lk-ikon">🔎</span><b>Cek Status</b><small data-hanya="A">Masukkan NIK dan tanggal lahir untuk melihat status pendaftaran, kuota, dan hasil ujian teori Anda.</small><small data-hanya="B">Masukkan NIK dan tanggal lahir untuk melihat status pendaftaran, kuota, masa berlaku SIM lama, dan berkas yang dibawa.</small></a>
-        <a class="layanan-kartu" data-hanya="A" href="#teori"><span class="lk-ikon">📝</span><b>Latihan Teori</b><small>Kenali 3 tahap ujian teori di HP (E-AVIS), coba 10 soal acak dari Buku Digital SIM, dan simulasi E-AVIS lengkap.</small></a>
-        <a class="layanan-kartu" data-hanya="A" href="#praktik"><span class="lk-ikon">🏍️</span><b>Latihan Praktik</b><small>Urutan materi, syarat lulus, kesalahan umum, dan kuis lulus atau gagal untuk SIM C &amp; SIM A.</small></a>
-        <a class="layanan-kartu" href="#usulan"><span class="lk-ikon">📍</span><b>Usul Lokasi</b><small>Pengurus pesantren, kampus, sekolah, desa, atau instansi bisa mengusulkan SIM Komunitas di tempatnya.</small></a>
-        <a class="layanan-kartu" href="#tanya"><span class="lk-ikon">💬</span><b>Tanya Jawab</b><small>Jawaban pertanyaan yang sering diajukan: cara daftar, arti istilah, biaya, pelajar &amp; KTP-el, SIM kedaluwarsa, kuota penuh.</small></a>
+
+      <div class="blok-beranda">
+        <div class="blok-kepala">
+          <div>
+            <h2 class="judul-layanan">Pilih Layanan</h2>
+            <p class="kecil redup">Pilih menu sesuai kebutuhan Anda saat ini.</p>
+          </div>
+          <button type="button" class="tombol kecil garis" data-buka-panduan aria-haspopup="dialog">❓ Baru pertama kali? Baca panduan singkat</button>
+        </div>
+        <div class="layanan">
+          <a class="layanan-kartu" href="#jadwal"><span class="lk-ikon" aria-hidden="true">📅</span><div><b>Jadwal &amp; Kuota</b><small><span data-hanya="A">Lihat lokasi, tanggal, sisa kuota, dan daftar sekarang.</span><span data-hanya="B">Lihat lokasi perpanjangan, sisa kuota, dan daftar sekarang.</span></small></div><span class="lk-panah" aria-hidden="true">→</span></a>
+          <a class="layanan-kartu" href="#syarat"><span class="lk-ikon" aria-hidden="true">✅</span><div><b>Cek Syarat &amp; Biaya</b><small>Cek usia, berkas wajib, tarif PNBP resmi, dan unduh ketentuan.</small></div><span class="lk-panah" aria-hidden="true">→</span></a>
+          <a class="layanan-kartu" href="#status"><span class="lk-ikon" aria-hidden="true">🔎</span><div><b>Cek Status Pendaftaran</b><small data-hanya="A">Masukkan NIK &amp; tanggal lahir untuk cek kuota dan hasil ujian teori.</small><small data-hanya="B">Masukkan NIK &amp; tanggal lahir untuk cek kuota dan berkas Anda.</small></div><span class="lk-panah" aria-hidden="true">→</span></a>
+          <a class="layanan-kartu" data-hanya="A" href="#bukti" data-buka-bukti aria-haspopup="dialog"><span class="lk-ikon" aria-hidden="true">📤</span><div><b>Kirim Bukti Ujian Teori</b><small>Kirim screenshot hasil ujian E-AVIS dari HP Anda ke petugas.</small></div><span class="lk-panah" aria-hidden="true">→</span></a>
+          <a class="layanan-kartu" data-hanya="A" href="#teori"><span class="lk-ikon" aria-hidden="true">📝</span><div><b>Latihan Ujian Teori</b><small>Kenali 3 tahap E-AVIS dan coba latihan kilat 10 soal acak.</small></div><span class="lk-panah" aria-hidden="true">→</span></a>
+          <a class="layanan-kartu" data-hanya="A" href="#praktik"><span class="lk-ikon" aria-hidden="true">🏍️</span><div><b>Latihan Ujian Praktik</b><small>Pelajari lintasan, syarat lulus, dan kuis lulus atau gagal.</small></div><span class="lk-panah" aria-hidden="true">→</span></a>
+          <a class="layanan-kartu" href="#usulan"><span class="lk-ikon" aria-hidden="true">📍</span><div><b>Usulkan Lokasi</b><small>Ajukan layanan SIM Komunitas di pesantren, kampus, sekolah, atau desa.</small></div><span class="lk-panah" aria-hidden="true">→</span></a>
+          <a class="layanan-kartu" href="#tanya"><span class="lk-ikon" aria-hidden="true">💬</span><div><b>Tanya Jawab</b><small>Jawaban singkat seputar syarat, biaya, jadwal, dan arti istilah.</small></div><span class="lk-panah" aria-hidden="true">→</span></a>
+        </div>
       </div>
+
+      <!-- Cara ikut: salinan daftar langkah dari bagian ALUR (diisi app.js) -->
+      <div class="cara-ikut" id="caraIkut"></div>
     </div>
   </section>
 
   <!-- ============ JADWAL & KUOTA ============ -->
   <section id="jadwal" data-panel="jadwal" class="bagian">
     <div class="wrap">
-      <h2>Jadwal &amp; sisa kuota</h2>
+      <h2>Jadwal &amp; Sisa Kuota</h2>
       <div class="pengumuman" data-pengumuman hidden></div>
       <p class="sub" id="jadwalInfo">Memuat jadwal…</p>
       <div class="grid" id="daftarJadwal" aria-live="polite"></div>
       <p class="kecil redup" id="jadwalHabis" hidden>Jadwal SIM Komunitas periode ini sudah selesai. Info jadwal berikutnya lewat WhatsApp Satpas <a data-wa href="#">0852-3390-0100</a>.</p>
-      <p class="ajak-usul">Belum ada jadwal di dekat Anda? <a href="#usulan">📍 Usulkan lokasi Anda</a></p>
+      <div class="ajak-usul">
+        <span>Belum ada jadwal di dekat tempat Anda?</span>
+        <a class="tombol kecil garis" href="#usulan">📍 Usulkan Lokasi Anda</a>
+      </div>
     </div>
   </section>
 
   <!-- ============ USULKAN LOKASI ============ -->
   <section id="usulan" data-panel="usulan" class="bagian usulan">
     <div class="wrap">
-      <h2>Usulkan SIM Komunitas di tempat Anda <span class="chip emas chip-judul">BARU</span></h2>
-      <p class="sub">Pengurus pondok pesantren, kampus, sekolah, desa, atau instansi bisa mengusulkan lokasi. Usulan masuk langsung ke petugas Satpas, lalu Anda dihubungi lewat WhatsApp untuk mengatur jadwal.</p>
-      <p class="usul-warga">🙋 <b>Warga biasa juga boleh mengusulkan.</b> Bila bisa, ajak pengurus tempat itu (pengasuh pondok, kepala sekolah, kepala desa, pimpinan instansi) menjadi penanggung jawab, karena merekalah yang menyiapkan tempat.</p>
+      <h2>Usulkan SIM Komunitas di Tempat Anda <span class="chip emas chip-judul">BARU</span></h2>
+      <p class="sub">Pengurus pondok pesantren, kampus, sekolah, desa, atau instansi dapat mengusulkan lokasi. Usulan masuk langsung ke petugas Satpas, lalu Anda akan dihubungi lewat WhatsApp.</p>
+      <p class="usul-warga">🙋 <b>Warga biasa juga boleh mengusulkan.</b> Bila bisa, ajak pengurus tempat tersebut (pengasuh pondok, kepala sekolah, kepala desa, atau pimpinan instansi) sebagai penanggung jawab karena mereka yang menyiapkan lokasi.</p>
       <ol class="usulan-langkah">
-        <li><b>Isi usulan</b><small>Kurang dari 2 menit</small></li>
+        <li><b>Isi formulir usulan</b><small>Cukup kurang dari 2 menit</small></li>
         <li><b>Dihubungi petugas</b><small>Lewat WhatsApp penanggung jawab</small></li>
-        <li><b>Jadwal diumumkan</b><small>Tampil di menu Jadwal</small></li>
+        <li><b>Jadwal diumumkan</b><small>Tampil otomatis di menu Jadwal</small></li>
       </ol>
       <div class="usulan-isi">
-      <form class="panel" id="formUsulan" novalidate>
-        <fieldset data-hanya="A">
-          <legend>Layanan yang diusulkan</legend>
-          <div class="pilihan">
-            <label><input type="radio" name="layanan" value="SIM Baru & Perpanjangan" checked><span>SIM Baru &amp; Perpanjangan<small>Lengkap: ujian teori &amp; praktik di lokasi</small></span></label>
-            <label><input type="radio" name="layanan" value="Perpanjangan saja"><span>Perpanjangan saja<small>Tanpa ujian, butuh tempat lebih sederhana</small></span></label>
+        <form class="panel" id="formUsulan" novalidate>
+          <fieldset data-hanya="A">
+            <legend>Layanan yang diusulkan</legend>
+            <div class="pilihan">
+              <label><input type="radio" name="layanan" value="SIM Baru & Perpanjangan" checked><span>SIM Baru &amp; Perpanjangan<small>Lengkap: ujian teori &amp; praktik di lokasi</small></span></label>
+              <label><input type="radio" name="layanan" value="Perpanjangan saja"><span>Perpanjangan saja<small>Tanpa ujian, kebutuhan tempat lebih ringkas</small></span></label>
+            </div>
+          </fieldset>
+          <p class="layanan-b" data-hanya="B">📋 Usulan ini untuk layanan <b>Perpanjangan SIM saja</b>. Butuh SIM Baru juga? <a data-ke-versi="A" href="#usulan">Gunakan versi lengkap</a>.</p>
+          <fieldset>
+            <legend>Jenis tempat</legend>
+            <div class="pilihan tiga">
+              <label><input type="radio" name="jenis" value="Pondok Pesantren" checked><span><b aria-hidden="true">🕌</b>Pesantren</span></label>
+              <label><input type="radio" name="jenis" value="Kampus"><span><b aria-hidden="true">🎓</b>Kampus</span></label>
+              <label><input type="radio" name="jenis" value="Sekolah"><span><b aria-hidden="true">🏫</b>Sekolah</span></label>
+              <label><input type="radio" name="jenis" value="Desa / Kelurahan"><span><b aria-hidden="true">🏘️</b>Desa</span></label>
+              <label><input type="radio" name="jenis" value="Instansi / Perusahaan"><span><b aria-hidden="true">🏢</b>Instansi</span></label>
+              <label><input type="radio" name="jenis" value="Lainnya"><span><b aria-hidden="true">✳️</b>Lainnya</span></label>
+            </div>
+          </fieldset>
+          <label class="isian" id="isianJenisLain">Sebutkan jenis tempat <input name="jenisLain" maxlength="60" placeholder="Contoh: karang taruna, paguyuban ojek, pasar"></label>
+          <label class="isian">Nama tempat <input name="nama" maxlength="120" placeholder="Contoh: Ponpes Darul Ulum" required></label>
+          <div class="dua-kolom">
+            <label class="isian">Kecamatan
+              <select name="kecamatan" required>
+                <option value="">Pilih kecamatan</option>
+                <option>Bangorejo</option>
+                <option>Banyuwangi</option>
+                <option>Blimbingsari</option>
+                <option>Cluring</option>
+                <option>Gambiran</option>
+                <option>Genteng</option>
+                <option>Giri</option>
+                <option>Glagah</option>
+                <option>Glenmore</option>
+                <option>Kabat</option>
+                <option>Kalibaru</option>
+                <option>Kalipuro</option>
+                <option>Licin</option>
+                <option>Muncar</option>
+                <option>Pesanggaran</option>
+                <option>Purwoharjo</option>
+                <option>Rogojampi</option>
+                <option>Sempu</option>
+                <option>Siliragung</option>
+                <option>Singojuruh</option>
+                <option>Songgon</option>
+                <option>Srono</option>
+                <option>Tegaldlimo</option>
+                <option>Tegalsari</option>
+                <option>Wongsorejo</option>
+              </select>
+            </label>
+            <label class="isian">Alamat / patokan <span class="opsional">(opsional)</span><input name="alamat" maxlength="200" placeholder="Dusun, desa, patokan"></label>
           </div>
-        </fieldset>
-        <p class="layanan-b" data-hanya="B">📋 Usulan ini untuk layanan <b>Perpanjangan SIM saja</b>. Butuh SIM Baru juga? <a data-ke-versi="A" href="#usulan">Gunakan versi lengkap</a>.</p>
-        <fieldset>
-          <legend>Jenis tempat</legend>
-          <div class="pilihan tiga">
-            <label><input type="radio" name="jenis" value="Pondok Pesantren" checked><span><b aria-hidden="true">🕌</b>Pesantren</span></label>
-            <label><input type="radio" name="jenis" value="Kampus"><span><b aria-hidden="true">🎓</b>Kampus</span></label>
-            <label><input type="radio" name="jenis" value="Sekolah"><span><b aria-hidden="true">🏫</b>Sekolah</span></label>
-            <label><input type="radio" name="jenis" value="Desa / Kelurahan"><span><b aria-hidden="true">🏘️</b>Desa</span></label>
-            <label><input type="radio" name="jenis" value="Instansi / Perusahaan"><span><b aria-hidden="true">🏢</b>Instansi</span></label>
-            <label><input type="radio" name="jenis" value="Lainnya"><span><b aria-hidden="true">✳️</b>Lainnya</span></label>
+          <div class="dua-kolom">
+            <label class="isian">Nama penanggung jawab <input name="pj" maxlength="80" autocomplete="name" required></label>
+            <label class="isian">Jabatan <span class="opsional">(opsional)</span><input name="jabatan" maxlength="60" placeholder="Pengasuh, Kades, Wakasek…"></label>
           </div>
-        </fieldset>
-        <label class="isian" id="isianJenisLain">Sebutkan jenis tempat <input name="jenisLain" maxlength="60" placeholder="Contoh: karang taruna, paguyuban ojek, pasar"></label>
-        <label class="isian">Nama tempat <input name="nama" maxlength="120" placeholder="Contoh: Ponpes Darul Ulum" required></label>
-        <div class="dua-kolom">
-          <label class="isian">Kecamatan
-            <select name="kecamatan" required>
-            <option value="">Pilih kecamatan</option>
-            <option>Bangorejo</option>
-            <option>Banyuwangi</option>
-            <option>Blimbingsari</option>
-            <option>Cluring</option>
-            <option>Gambiran</option>
-            <option>Genteng</option>
-            <option>Giri</option>
-            <option>Glagah</option>
-            <option>Glenmore</option>
-            <option>Kabat</option>
-            <option>Kalibaru</option>
-            <option>Kalipuro</option>
-            <option>Licin</option>
-            <option>Muncar</option>
-            <option>Pesanggaran</option>
-            <option>Purwoharjo</option>
-            <option>Rogojampi</option>
-            <option>Sempu</option>
-            <option>Siliragung</option>
-            <option>Singojuruh</option>
-            <option>Songgon</option>
-            <option>Srono</option>
-            <option>Tegaldlimo</option>
-            <option>Tegalsari</option>
-            <option>Wongsorejo</option>
-            </select>
-          </label>
-          <label class="isian">Alamat / patokan <span class="opsional">(opsional)</span><input name="alamat" maxlength="200" placeholder="Dusun, desa, patokan"></label>
-        </div>
-        <div class="dua-kolom">
-          <label class="isian">Nama penanggung jawab <input name="pj" maxlength="80" autocomplete="name" required></label>
-          <label class="isian">Jabatan <span class="opsional">(opsional)</span><input name="jabatan" maxlength="60" placeholder="Pengasuh, Kades, Wakasek…"></label>
-        </div>
-        <label class="isian">Nomor WhatsApp penanggung jawab <input name="wa" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="0812xxxxxxxx" required></label>
-        <div class="dua-kolom">
-          <label class="isian" data-hanya="A" data-perkiraan-baru>Perkiraan peserta SIM Baru <input name="baru" type="number" inputmode="numeric" min="0" max="2000" placeholder="Contoh: 40"></label>
-          <label class="isian">Perkiraan peserta Perpanjangan <input name="perpanjangan" type="number" inputmode="numeric" min="0" max="2000" placeholder="Contoh: 10"></label>
-        </div>
-        <label class="isian">Usulan tanggal <span class="opsional">(opsional)</span><small class="petunjuk">Paling cepat 7 hari dari hari ini; sebaiknya ±14 hari agar ada waktu menyiapkan tempat dan peserta.</small><input name="tanggal" type="date"></label>
-        <label class="isian">Catatan <span class="opsional">(opsional)</span><textarea name="catatan" rows="3" maxlength="500" placeholder="Misalnya: tersedia aula dan lapangan untuk ujian praktik"></textarea></label>
-        <label class="jebakan" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
-        <label class="setuju"><input type="checkbox" name="setuju" required><span>Saya bersedia dihubungi petugas Satpas Polresta Banyuwangi lewat nomor di atas.</span></label>
-        <button class="tombol besar penuh" type="submit">📍 Kirim usulan</button>
-        <div id="hasilUsulan" aria-live="polite"></div>
-      </form>
-      <aside class="usulan-samping">
-        <div class="panel">
-          <h3>Sebelum mengusulkan, pastikan tempat Anda punya:</h3>
-          <ul class="cek-lokasi">
-            <li>Ruang untuk registrasi, tes kesehatan &amp; psikologi</li>
-            <li>Area atau lapangan untuk ujian praktik</li>
-            <li>Listrik dan sinyal internet</li>
-            <li>Penanggung jawab yang mudah dihubungi</li>
-            <li>Daftar perkiraan peserta SIM Baru &amp; Perpanjangan</li>
-          </ul>
-          <p class="kecil redup">Lokasi dengan peserta lebih banyak dan tanggal yang longgar lebih mudah dijadwalkan.</p>
-          <div class="samping-aksi">
-            <a class="tombol kecil" href="unduhan/panduan-koordinator.html" target="_blank" rel="noopener">🧭 Panduan untuk penyelenggara</a>
-            <a class="tombol kecil garis" href="unduhan/ketentuan-sim-komunitas.html" target="_blank" rel="noopener">📄 Ketentuan untuk peserta</a>
-            <p class="kecil redup">Bisa dibaca di layar atau diunduh sebagai PDF dari halamannya.</p>
+          <label class="isian">Nomor WhatsApp penanggung jawab <input name="wa" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="0812xxxxxxxx" required></label>
+          <div class="dua-kolom">
+            <label class="isian" data-hanya="A" data-perkiraan-baru>Perkiraan peserta SIM Baru <input name="baru" type="number" inputmode="numeric" min="0" max="2000" placeholder="Contoh: 40"></label>
+            <label class="isian">Perkiraan peserta Perpanjangan <input name="perpanjangan" type="number" inputmode="numeric" min="0" max="2000" placeholder="Contoh: 10"></label>
           </div>
-        </div>
-      </aside>
+          <label class="isian">Usulan tanggal <span class="opsional">(opsional)</span><small class="petunjuk">Paling cepat 7 hari dari hari ini; sebaiknya ±14 hari agar cukup waktu menyiapkan tempat dan peserta.</small><input name="tanggal" type="date"></label>
+          <label class="isian">Catatan <span class="opsional">(opsional)</span><textarea name="catatan" rows="3" maxlength="500" placeholder="Misalnya: tersedia aula dan lapangan untuk ujian praktik"></textarea></label>
+          <label class="jebakan" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+          <label class="setuju"><input type="checkbox" name="setuju" required><span>Saya bersedia dihubungi petugas Satpas Polresta Banyuwangi lewat nomor di atas.</span></label>
+          <button class="tombol besar penuh" type="submit">📍 Kirim Usulan Lokasi</button>
+          <div id="hasilUsulan" aria-live="polite"></div>
+        </form>
+        <aside class="usulan-samping">
+          <div class="panel">
+            <h3>Pastikan tempat Anda memiliki:</h3>
+            <ul class="cek-lokasi">
+              <li>Ruang untuk registrasi, tes kesehatan &amp; psikologi</li>
+              <li>Area atau lapangan untuk ujian praktik</li>
+              <li>Listrik dan sinyal internet memadai</li>
+              <li>Penanggung jawab yang mudah dihubungi</li>
+              <li>Daftar perkiraan peserta SIM Baru &amp; Perpanjangan</li>
+            </ul>
+            <p class="kecil redup">Lokasi dengan peserta lebih banyak dan tanggal yang fleksibel lebih mudah dijadwalkan.</p>
+            <div class="samping-aksi">
+              <a class="tombol kecil" href="unduhan/panduan-koordinator.html" target="_blank" rel="noopener">🧭 Panduan Penyelenggara</a>
+              <a class="tombol kecil garis" href="unduhan/ketentuan-sim-komunitas.html" target="_blank" rel="noopener">📄 Ketentuan Peserta</a>
+              <p class="kecil redup">Dapat dibaca langsung di layar atau diunduh sebagai PDF.</p>
+            </div>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
@@ -237,20 +263,20 @@
   <!-- ============ ALUR ============ -->
   <section class="bagian alt" data-panel="jadwal">
     <div class="wrap">
-      <h2 class="alur-judul">Cara ikut: cuma 5 langkah</h2>
+      <h2 class="alur-judul">Cara Ikut: 5 Langkah Mudah</h2>
       <ol class="alur" data-hanya="A">
-        <li><b>Cek syarat</b><small>Usia minimal 17 tahun dan sudah punya KTP-el (KTP elektronik). SIM lama sudah mati? Daftar sebagai SIM Baru. <a href="#syarat">Cek Syarat →</a></small></li>
-        <li><b>Daftar dari HP</b><small>Buka menu Jadwal, pilih lokasi, tekan <i>Daftar sekarang</i>, lalu isi formulir. Gratis. Ingat nomor WhatsApp yang dipakai. <a href="#jadwal">Lihat jadwal →</a></small></li>
-        <li><b>Cek status &amp; belajar</b><small>±5 menit setelah daftar, cek data Anda di <a href="#status">Cek Status</a>. Sambil menunggu hari layanan, coba <a href="#teori">Latihan Teori</a> &amp; <a href="#praktik">Praktik</a>.</small></li>
-        <li><b>Datang di hari layanan</b><small>Bawa KTP-el asli (dan SIM lama untuk perpanjangan). Ikuti tes kesehatan &amp; psikologi, lalu ujian teori lewat HP dan kirim screenshot hasilnya lewat menu <i>📤 Kirim Bukti</i>.</small></li>
-        <li><b>Ujian praktik &amp; SIM jadi</b><small>Lulus ujian praktik, foto, bayar biaya resmi negara (PNBP) di loket resmi, SIM dicetak di lokasi.</small></li>
+        <li><b>Cek Syarat</b><small>Minimal 17 tahun &amp; punya KTP-el. SIM lama sudah mati? Daftar sebagai SIM Baru. <a href="#syarat">Cek Syarat →</a></small></li>
+        <li><b>Daftar dari HP</b><small>Pilih lokasi di menu Jadwal, tekan <i>Daftar sekarang</i>, lalu isi formulir. Gratis. <a href="#jadwal">Lihat Jadwal →</a></small></li>
+        <li><b>Cek Status &amp; Latihan</b><small>±5 menit setelah daftar, cek di <a href="#status">Cek Status</a>. Sambil menunggu, coba <a href="#teori">Latihan Teori</a> &amp; <a href="#praktik">Praktik</a>.</small></li>
+        <li><b>Datang &amp; Ujian Teori</b><small>Bawa KTP-el asli. Ikuti tes kesehatan, psikologi, ujian teori di HP, lalu kirim screenshot lewat <i>Kirim Bukti</i>.</small></li>
+        <li><b>Praktik &amp; SIM Jadi</b><small>Lulus ujian praktik, foto, bayar PNBP resmi di loket/BRIVA, dan SIM langsung dicetak di lokasi.</small></li>
       </ol>
       <ol class="alur" data-hanya="B">
-        <li><b>Cek masa berlaku</b><small>SIM lama harus masih berlaku pada hari layanan. Sudah mati? Daftar sebagai SIM Baru. <a href="#syarat">Cek Syarat →</a></small></li>
-        <li><b>Daftar dari HP</b><small>Buka menu Jadwal, pilih lokasi, tekan <i>Daftar sekarang</i>, lalu isi formulir. Gratis. <a href="#jadwal">Lihat jadwal →</a></small></li>
-        <li><b>Siapkan berkas</b><small>KTP-el (KTP elektronik) asli, SIM lama asli, dan kartu BPJS Kesehatan (JKN) yang aktif. Cek data Anda di <a href="#status">Cek Status</a>.</small></li>
-        <li><b>Datang di hari layanan</b><small>Tunjukkan berkas ke petugas, lalu tes kesehatan &amp; psikologi di tempat. Tanpa ujian teori &amp; praktik.</small></li>
-        <li><b>Foto, bayar &amp; SIM jadi</b><small>Foto, bayar biaya resmi negara (PNBP) di loket resmi/BRIVA, SIM langsung dicetak.</small></li>
+        <li><b>Cek Masa Berlaku</b><small>SIM lama wajib masih berlaku pada hari layanan. Sudah mati? Daftar SIM Baru. <a href="#syarat">Cek Syarat →</a></small></li>
+        <li><b>Daftar dari HP</b><small>Pilih lokasi di menu Jadwal, tekan <i>Daftar sekarang</i>, lalu isi formulir. Gratis. <a href="#jadwal">Lihat Jadwal →</a></small></li>
+        <li><b>Siapkan Berkas</b><small>Bawa KTP-el asli, SIM lama asli, dan BPJS Kesehatan (JKN) aktif. Cek data di <a href="#status">Cek Status</a>.</small></li>
+        <li><b>Datang ke Lokasi</b><small>Tunjukkan berkas ke petugas, lalu tes kesehatan &amp; psikologi di tempat. Tanpa ujian teori &amp; praktik.</small></li>
+        <li><b>Foto, Bayar &amp; Jadi</b><small>Foto, bayar PNBP resmi di loket/BRIVA, lalu SIM baru langsung dicetak di lokasi.</small></li>
       </ol>
     </div>
   </section>
@@ -258,14 +284,14 @@
   <!-- ============ CEK SYARAT ============ -->
   <section id="syarat" data-panel="syarat" class="bagian">
     <div class="wrap sempit">
-      <h2>Cek syarat: apakah saya bisa ikut?</h2>
-      <p class="sub">Jawab 3 pertanyaan, langsung tahu jenis pendaftaran yang tepat, berkas yang dibawa, dan biaya resminya. Data tidak dikirim ke mana pun.</p>
+      <h2>Cek Syarat &amp; Biaya Resmi</h2>
+      <p class="sub">Jawab 3 pertanyaan singkat untuk langsung mengetahui jenis pendaftaran, berkas yang perlu dibawa, dan tarif resminya. Data tidak dikirim ke mana pun.</p>
       <form class="panel" id="formSyarat" novalidate>
         <fieldset>
           <legend>1. Mau mengurus apa?</legend>
           <div class="pilihan">
-            <label data-hanya="A"><input type="radio" name="permohonan" value="baru" checked><span>SIM Baru<small>Belum pernah punya</small></span></label>
-            <label><input type="radio" name="permohonan" value="perpanjangan"><span>Perpanjangan<small>SIM lama mau habis</small></span></label>
+            <label data-hanya="A"><input type="radio" name="permohonan" value="baru" checked><span>SIM Baru<small>Belum pernah punya atau SIM sudah mati</small></span></label>
+            <label><input type="radio" name="permohonan" value="perpanjangan"><span>Perpanjangan<small>SIM lama masih berlaku</small></span></label>
           </div>
         </fieldset>
         <fieldset>
@@ -277,17 +303,17 @@
         </fieldset>
         <label class="isian">3. Tanggal lahir <input type="date" name="lahir" required></label>
         <label class="isian" id="isianBerlaku" hidden>Masa berlaku SIM lama sampai <input type="date" name="berlaku"></label>
-        <button class="tombol" type="submit">Cek sekarang</button>
+        <button class="tombol penuh" type="submit">Cek Syarat Sekarang</button>
       </form>
       <div id="hasilSyarat" aria-live="polite"></div>
       <div class="ketentuan">
         <div class="ketentuan-ikon" aria-hidden="true">📄</div>
         <div class="ketentuan-isi">
-          <b>Ketentuan lengkap peserta SIM Komunitas</b>
-          <p class="kecil">Siapa yang boleh ikut, 4 persyaratan penerbitan SIM, berkas yang dibawa, ketentuan perpanjangan, ujian ulang, biaya resmi, dan dasar hukum — Perpol No. 5/2021 jo. Perpol No. 2/2023. 3 halaman A4, siap dicetak.</p>
+          <b>Ketentuan Lengkap Peserta SIM Komunitas</b>
+          <p class="kecil">Siapa yang boleh ikut, 4 persyaratan penerbitan SIM, berkas wajib, ketentuan perpanjangan, ujian ulang, tarif resmi, dan dasar hukum (Perpol No. 5/2021 jo. Perpol No. 2/2023). 3 halaman A4 siap cetak.</p>
           <div class="ketentuan-aksi">
             <a class="tombol kecil" href="unduhan/Ketentuan-Peserta-SIM-Komunitas-Banyuwangi.pdf" download>⬇ Unduh PDF</a>
-            <a class="tombol kecil garis" href="unduhan/ketentuan-sim-komunitas.html" target="_blank" rel="noopener">👁 Baca di layar</a>
+            <a class="tombol kecil garis" href="unduhan/ketentuan-sim-komunitas.html" target="_blank" rel="noopener">👁 Baca di Layar</a>
           </div>
         </div>
       </div>
@@ -297,14 +323,14 @@
   <!-- ============ CEK STATUS ============ -->
   <section id="status" data-panel="status" class="bagian alt">
     <div class="wrap sempit">
-      <h2>Cek status pendaftaran</h2>
-      <p class="sub" data-hanya="A">Sudah mengisi formulir? Lihat apakah data Anda masuk kuota, dan hasil ujian teori yang sudah dicek petugas.</p>
-      <p class="sub" data-hanya="B">Sudah mengisi formulir? Lihat apakah data Anda masuk kuota, masa berlaku SIM lama, berkas yang dibawa, dan jadwal datang.</p>
+      <h2>Cek Status Pendaftaran</h2>
+      <p class="sub" data-hanya="A">Sudah mengisi formulir pendaftaran? Cek apakah data Anda masuk kuota serta pantau hasil ujian teori yang telah diperiksa petugas.</p>
+      <p class="sub" data-hanya="B">Sudah mengisi formulir pendaftaran? Cek status kuota, masa berlaku SIM lama, berkas yang perlu dibawa, dan jadwal kedatangan Anda.</p>
       <form class="panel" id="formStatus" novalidate>
-        <label class="isian">NIK (16 angka) <input name="nik" inputmode="numeric" autocomplete="off" maxlength="19" placeholder="3510xxxxxxxxxxxx" required></label>
-        <label class="isian">Tanggal lahir <input type="date" name="lahir" required></label>
-        <button class="tombol" type="submit">Cek status</button>
-        <p class="kecil redup">🔒 NIK hanya dipakai untuk mencocokkan data dan tidak disimpan di halaman ini. Nama ditampilkan tersamar.</p>
+        <label class="isian">NIK (16 angka sesuai KTP) <input name="nik" inputmode="numeric" autocomplete="off" maxlength="19" placeholder="3510xxxxxxxxxxxx" required></label>
+        <label class="isian">Tanggal lahir sesuai KTP <input type="date" name="lahir" required></label>
+        <button class="tombol penuh" type="submit">🔎 Cek Status Saya</button>
+        <p class="kecil redup catatan-privasi">🔒 Privasi terjaga: NIK hanya dipakai untuk mencocokkan data, tidak disimpan di halaman ini, dan nama ditampilkan tersamar.</p>
       </form>
       <div id="hasilStatus" aria-live="polite"></div>
     </div>
@@ -313,31 +339,31 @@
   <!-- ============ LATIHAN TEORI ============ -->
   <section id="teori" data-panel="teori" data-hanya="A" class="bagian">
     <div class="wrap sempit">
-      <h2>Latihan ujian teori</h2>
-      <p class="sub">Ujian teori SIM memakai <b>E-AVIS</b> (aplikasi ujian teori elektronik) dan dapat dikerjakan lewat HP. Kenali tahapannya, lalu berlatih dengan soal dari <b>Buku Digital SIM Satpas Banyuwangi</b>.</p>
+      <h2>Latihan Ujian Teori</h2>
+      <p class="sub">Ujian teori SIM memakai aplikasi <b>E-AVIS</b> dan bisa dikerjakan langsung lewat HP. Pahami 3 tahapannya lalu berlatih dengan bank soal resmi <b>Buku Digital SIM Satpas Banyuwangi</b>.</p>
       <div class="eavis">
-        <div class="ev"><span class="ev-ikon">⚠️</span><b>1. Persepsi Bahaya</b><small>25 soal · 10 menit</small><p class="kecil">Mengenali potensi bahaya di jalan dan bereaksi dengan tepat.</p></div>
-        <div class="ev"><span class="ev-ikon">💡</span><b>2. Wawasan</b><small>20 soal · 20 menit</small><p class="kecil">Menyesuaikan diri saat berkendara demi keselamatan dan ketertiban.</p></div>
-        <div class="ev"><span class="ev-ikon">🎓</span><b>3. Pengetahuan</b><small>20 soal · 20 menit</small><p class="kecil">Dasar dan norma hukum lalu lintas yang berlaku.</p></div>
+        <div class="ev"><span class="ev-ikon" aria-hidden="true">⚠️</span><b>1. Persepsi Bahaya</b><small>25 soal · 10 menit</small><p class="kecil">Mengenali potensi bahaya di jalan dan bereaksi dengan tepat.</p></div>
+        <div class="ev"><span class="ev-ikon" aria-hidden="true">💡</span><b>2. Wawasan</b><small>20 soal · 20 menit</small><p class="kecil">Menyesuaikan diri saat berkendara demi keselamatan dan ketertiban.</p></div>
+        <div class="ev"><span class="ev-ikon" aria-hidden="true">🎓</span><b>3. Pengetahuan</b><small>20 soal · 20 menit</small><p class="kecil">Memahami aturan dan norma hukum lalu lintas yang berlaku.</p></div>
       </div>
       <div class="angka-teori">
-        <div><b>65 soal</b><small>total 3 tahap</small></div>
-        <div><b>50 menit</b><small>total waktu</small></div>
+        <div><b>65 Soal</b><small>total 3 tahap</small></div>
+        <div><b>50 Menit</b><small>total waktu</small></div>
         <div><b>≥ 70</b><small>nilai lulus</small></div>
       </div>
-      <p class="kecil redup">Nilai lulus paling rendah 70 (Pasal 15 Perpol 5/2021). E-AVIS dapat dikerjakan pada perangkat Satpas atau gawai milik pemohon (Pasal 14 ayat 2 Perpol 2/2023). <b>Peserta SIM Komunitas:</b> setelah ujian, simpan screenshot hasilnya lalu kirim lewat menu <i>📤 Kirim Bukti</i> di bagian atas halaman.</p>
-      <h3 class="judul-latihan">Latihan kilat 10 soal</h3>
+      <p class="kecil redup">Nilai lulus paling rendah 70 (Pasal 15 Perpol 5/2021). Setelah selesai ujian resmi di lokasi, simpan screenshot hasilnya lalu kirim melalui menu <a href="#bukti" data-buka-bukti>📤 Kirim Bukti</a>.</p>
+      <h3 class="judul-latihan">Latihan Kilat 10 Soal</h3>
       <div class="panel" id="kuis">
         <div class="pilihan" id="kuisGol">
-          <label><input type="radio" name="kgol" value="C" checked><span>Latihan SIM C</span></label>
-          <label><input type="radio" name="kgol" value="A"><span>Latihan SIM A</span></label>
+          <label><input type="radio" name="kgol" value="C" checked><span>Latihan SIM C<small>Sepeda motor</small></span></label>
+          <label><input type="radio" name="kgol" value="A"><span>Latihan SIM A<small>Mobil pribadi</small></span></label>
         </div>
-        <button class="tombol" type="button" id="mulaiKuis">▶ Mulai latihan kilat</button>
-        <p class="kecil redup" id="kuisInfo">Latihan, bukan ujian resmi.</p>
+        <button class="tombol penuh" type="button" id="mulaiKuis">▶ Mulai Latihan Kilat</button>
+        <p class="kecil redup catatan-privasi" id="kuisInfo">Hanya untuk latihan mandiri, bukan ujian resmi.</p>
       </div>
       <div class="buku">
-        <div><b>📘 Mau latihan lengkap seperti ujian asli?</b><p class="kecil">Simulasi E-AVIS 65 soal dengan hitung mundur, e-book, dan video materi ada di Buku Digital.</p></div>
-        <a class="tombol garis" data-buku-teori href="#" target="_blank" rel="noopener">Buka simulasi E-AVIS</a>
+        <div><b>📘 Mau simulasi lengkap seperti ujian asli?</b><p class="kecil">Simulasi E-AVIS 65 soal lengkap dengan hitung mundur, e-book, dan video materi tersedia di Buku Digital.</p></div>
+        <a class="tombol garis" data-buku-teori href="#" target="_blank" rel="noopener">Buka Simulasi E-AVIS ↗</a>
       </div>
     </div>
   </section>
@@ -345,26 +371,27 @@
   <!-- ============ LATIHAN PRAKTIK ============ -->
   <section id="praktik" data-panel="praktik" data-hanya="A" class="bagian alt">
     <div class="wrap sempit">
-      <h2>Latihan ujian praktik</h2>
-      <p class="sub">Pelajari urutan materi dan syarat lulus ujian praktik sesuai Kep/105/VIII/2023 dan Buku Digital SIM (B.13), lalu uji pemahaman Anda dengan kuis <i>lulus atau gagal</i>.</p>
+      <h2>Latihan Ujian Praktik</h2>
+      <p class="sub">Pelajari urutan lintasan dan syarat lulus ujian praktik (Kep/105/VIII/2023), lalu uji pemahaman Anda lewat kuis interaktif <i>Lulus atau Gagal</i>.</p>
       <div class="pp-tab" id="praktikTab" role="tablist">
         <button type="button" role="tab" data-gol="C" aria-selected="true">🏍️ SIM C · Motor</button>
         <button type="button" role="tab" data-gol="A" aria-selected="false">🚗 SIM A · Mobil</button>
       </div>
       <div class="praktik-isi" id="praktikIsi" aria-live="polite"></div>
-      <p class="kecil redup">Latihan ini untuk memahami urutan dan aturan, bukan pengganti latihan berkendara. Ujian praktik SIM Komunitas dilaksanakan di lapangan uji yang disiapkan di lokasi.</p>
+      <p class="kecil redup">Panduan ini membantu memahami aturan dan urutan materi, bukan pengganti latihan berkendara langsung.</p>
     </div>
   </section>
 
   <!-- ============ TANYA JAWAB ============ -->
   <section id="tanya" data-panel="tanya" class="bagian alt">
     <div class="wrap sempit">
-      <h2>Tanya jawab</h2>
-      <details><summary>Bagaimana cara mendaftar?</summary><p>Buka menu <a href="#jadwal">Jadwal</a>, pilih lokasi yang pendaftarannya dibuka, tekan <b>Daftar sekarang</b>, lalu isi formulir dan kirim. Pendaftaran gratis. Sekitar 5 menit kemudian data Anda bisa dicek di <a href="#status">Cek Status</a>.</p></details>
+      <h2>Tanya Jawab</h2>
+      <p class="sub">Jawaban ringkas dan jelas untuk pertanyaan yang paling sering diajukan masyarakat.</p>
+      <details><summary>Bagaimana cara mendaftar SIM Komunitas?</summary><p>Buka menu <a href="#jadwal">Jadwal</a>, pilih lokasi yang pendaftarannya dibuka, tekan <b>Daftar sekarang</b>, lalu isi formulir dan kirim. Pendaftaran gratis. Sekitar 5 menit kemudian data Anda bisa dicek di <a href="#status">Cek Status</a>.</p></details>
       <details><summary>Apa arti E-AVIS, PNBP, BRIVA, KTP-el, dan JKN?</summary><p><b>E-AVIS</b>: aplikasi ujian teori SIM elektronik, bisa dikerjakan lewat HP. <b>PNBP</b>: biaya resmi negara untuk penerbitan SIM. <b>BRIVA</b>: nomor pembayaran Bank BRI untuk membayar PNBP. <b>KTP-el</b>: KTP elektronik. <b>JKN</b>: kepesertaan BPJS Kesehatan.</p></details>
       <details data-hanya="B"><summary>Apakah perpanjangan perlu ujian teori dan praktik?</summary><p>Tidak, selama SIM lama <b>masih berlaku</b>. Peserta cukup membawa KTP-el, SIM lama asli, dan kartu BPJS Kesehatan (JKN) yang aktif, lalu mengikuti tes kesehatan &amp; psikologi di lokasi. Golongan yang dilayani: SIM A dan SIM C.</p></details>
       <details><summary>Siapa yang boleh ikut SIM Komunitas?</summary><p>Warga yang berdomisili di Banyuwangi (sesuai KTP), berusia minimal 17 tahun untuk SIM C dan SIM A, dan termasuk komunitas sasaran: santri &amp; pengurus pondok pesantren, mahasiswa &amp; civitas kampus, siswa SMA sederajat yang cukup umur, atau masyarakat desa di lokasi layanan. <a href="unduhan/Ketentuan-Peserta-SIM-Komunitas-Banyuwangi.pdf" download>Unduh ketentuan lengkap (PDF)</a>.</p></details>
-      <details><summary>Berapa biayanya?</summary><p>Pendaftaran gratis. Yang dibayar hanya <b>PNBP</b> (Penerimaan Negara Bukan Pajak, yaitu biaya resmi negara, PP No. 76 Tahun 2020) di loket resmi atau lewat BRIVA (nomor pembayaran Bank BRI): SIM C baru Rp100.000, SIM A baru Rp120.000, perpanjangan SIM C Rp75.000, perpanjangan SIM A Rp80.000. Biaya tes kesehatan dan psikologi mengikuti ketentuan petugas di lokasi. <b>Jangan membayar ke perorangan.</b></p></details>
+      <details><summary>Berapa biayanya?</summary><p>Pendaftaran gratis. Yang dibayar hanya <b>PNBP</b> (Penerimaan Negara Bukan Pajak, biaya resmi negara sesuai PP No. 76 Tahun 2020) di loket resmi atau lewat BRIVA: SIM C baru Rp100.000, SIM A baru Rp120.000, perpanjangan SIM C Rp75.000, perpanjangan SIM A Rp80.000. Biaya tes kesehatan dan psikologi mengikuti ketentuan petugas di lokasi. <b>Jangan membayar ke perorangan.</b></p></details>
       <details data-hanya="A"><summary>Saya pelajar, umur saya belum 17 tahun. Boleh ikut?</summary><p>Belum boleh. Usia minimal <b>17 tahun</b> untuk SIM C dan SIM A, dihitung pada hari layanan. Masukkan tanggal lahir di <a href="#syarat">Cek Syarat</a> untuk memastikan. Bila belum cukup umur, ikuti jadwal berikutnya setelah berusia 17 tahun.</p></details>
       <details><summary>Saya sudah 17 tahun tapi belum punya KTP-el. Bisa ikut?</summary><p>Belum bisa. <b>KTP-el wajib</b> dibawa saat layanan. Urus KTP-el terlebih dahulu di Dispendukcapil atau kecamatan, lalu ikuti jadwal SIM Komunitas berikutnya atau datang langsung ke Satpas Polresta Banyuwangi.</p></details>
       <details><summary>Lokasi sekolah sudah tampil, tapi tanggalnya belum ada. Kapan diumumkan?</summary><p>Tanggal dan jam layanan di sekolah diumumkan melalui <b>pihak sekolah</b> dan tampil di menu <a href="#jadwal">Jadwal</a> halaman ini. Bila pendaftaran sudah dibuka, Anda boleh mendaftar lebih dulu.</p></details>
@@ -374,7 +401,7 @@
       <details data-hanya="A"><summary>Saya belum lulus ujian teori. Bagaimana?</summary><p>Tetap kirim screenshot hasilnya. Petugas akan menjelaskan jadwal ujian ulang. Setelah ujian ulang, kirim lagi hasil terbaru dengan nomor WhatsApp yang sama; bukti lama otomatis diganti.</p></details>
       <details><summary>Data saya tidak ditemukan di Cek Status.</summary><p>Data baru tampil sekitar 5 menit setelah formulir dikirim. Pastikan NIK dan tanggal lahir sama persis dengan yang diisi di formulir. Bila masih tidak ada, hubungi WhatsApp Satpas.</p></details>
       <details><summary>Saya warga biasa, bukan pengurus. Boleh mengusulkan lokasi?</summary><p>Boleh. Isi menu <a href="#usulan">Usul Lokasi</a>. Bila bisa, ajak pengurus tempat itu (pengasuh pondok, kepala sekolah, kepala desa, pimpinan instansi) menjadi penanggung jawab, karena merekalah yang menyiapkan tempat bersama petugas.</p></details>
-      <details><summary>Apa saja yang harus disiapkan bila lokasi kami diusulkan?</summary><p>Ruang untuk registrasi serta tes kesehatan &amp; psikologi, area atau lapangan untuk ujian praktik, listrik dan sinyal internet, penanggung jawab yang mudah dihubungi, dan perkiraan jumlah peserta. Rinciannya ada di <a href="unduhan/panduan-koordinator.html" target="_blank" rel="noopener">Panduan untuk penyelenggara</a>.</p></details>
+      <details><summary>Apa saja yang harus disiapkan bila lokasi kami diusulkan?</summary><p>Ruang untuk registrasi serta tes kesehatan &amp; psikologi, area atau lapangan untuk ujian praktik, listrik dan sinyal internet, penanggung jawab yang mudah dihubungi, dan perkiraan jumlah peserta. Rinciannya ada di <a href="unduhan/panduan-koordinator.html" target="_blank" rel="noopener">Panduan Penyelenggara</a>.</p></details>
       <details><summary>Berapa jumlah peserta yang dibutuhkan?</summary><p>Jumlah peserta dan kuota disepakati bersama petugas saat Anda dihubungi. Lokasi dengan peserta lebih banyak dan tanggal yang longgar lebih mudah dijadwalkan.</p></details>
       <details><summary>Kapan sebaiknya mengusulkan, dan apakah ada biaya untuk penyelenggara?</summary><p>Usulkan sekitar <b>14 hari</b> sebelum tanggal yang diinginkan (paling cepat 7 hari). Setelah itu petugas menghubungi penanggung jawab lewat WhatsApp untuk menyepakati tanggal, jam, kuota, dan titik lokasi. Pendaftaran peserta gratis; peserta hanya membayar PNBP resmi di loket. Penyelenggara <b>dilarang memungut biaya apa pun</b> dari warga.</p></details>
       <details><summary>Kuota sudah penuh, apa yang bisa saya lakukan?</summary><p>Pilih lokasi lain yang masih tersedia, atau datang langsung ke Satpas Polresta Banyuwangi pada jam pelayanan. Jadwal SIM Komunitas berikutnya diumumkan lewat halaman ini dan WhatsApp Satpas.</p></details>
@@ -384,32 +411,42 @@
   <section class="bagian kontak">
     <div class="wrap sempit">
       <div class="panel sejajar">
-        <div><b>Butuh bantuan?</b><p class="kecil">WhatsApp Satpas Polresta Banyuwangi · <span data-wa-teks>0852-3390-0100</span></p></div>
-        <a class="tombol wa" data-wa href="#" target="_blank" rel="noopener">💬 Chat WhatsApp</a>
+        <div>
+          <b>Masih ada pertanyaan atau butuh bantuan?</b>
+          <p class="kecil redup">Hubungi petugas resmi WhatsApp Satpas Polresta Banyuwangi · <span data-wa-teks>0852-3390-0100</span></p>
+        </div>
+        <div class="kontak-aksi">
+          <button type="button" class="tombol kecil garis" data-buka-panduan aria-haspopup="dialog">❓ Panduan Singkat</button>
+          <a class="tombol wa" data-wa href="#" target="_blank" rel="noopener">💬 Chat WhatsApp</a>
+        </div>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="ticker ticker-bawah" role="marquee" aria-label="Info Satpas Polresta Banyuwangi">
-    <div class="ticker-jalur"><div class="ticker-isi"><span class="ti"><b>Satpas Polresta Banyuwangi</b></span><span class="ti"><b>Satpas Polresta Banyuwangi</b></span><span class="ti"><b>Satpas Polresta Banyuwangi</b></span><span class="ti"><b>Satpas Polresta Banyuwangi</b></span></div><div class="ticker-isi" aria-hidden="true"><span class="ti"><b>Satpas Polresta Banyuwangi</b></span><span class="ti"><b>Satpas Polresta Banyuwangi</b></span><span class="ti"><b>Satpas Polresta Banyuwangi</b></span><span class="ti"><b>Satpas Polresta Banyuwangi</b></span></div></div>
-  </div>
   <div class="wrap">
+    <div class="ft-kepala">
+      <img src="img/logo-lantas-baru.webp" alt="" width="30" height="33" class="logo">
+      <div>
+        <b>SIM Komunitas · Satpas Polresta Banyuwangi</b>
+        <small>Pelayanan SIM resmi, transparan, dan bebas calo untuk masyarakat Banyuwangi.</small>
+      </div>
+    </div>
     <nav class="ft-tautan" aria-label="Versi portal dan Buku Digital">
       <a class="ft-kartu ft-versi-a" data-ke-versi="A" href="#beranda">
         <span class="ft-ikon" aria-hidden="true">🪪</span>
-        <span class="ft-teks"><small>SIM Komunitas <span class="ft-kini" data-hanya="A">sedang dibuka</span></small><b>Versi Lengkap</b><em>SIM Baru &amp; Perpanjangan, dengan ujian teori &amp; praktik</em></span>
+        <span class="ft-teks"><small>SIM Komunitas <span class="ft-kini" data-hanya="A">Aktif</span></small><b>Versi Lengkap</b><em>SIM Baru &amp; Perpanjangan, dengan latihan ujian</em></span>
         <span class="ft-panah" aria-hidden="true">→</span>
       </a>
       <a class="ft-kartu ft-versi-b" data-ke-versi="B" href="#beranda">
         <span class="ft-ikon" aria-hidden="true">🔁</span>
-        <span class="ft-teks"><small>SIM Komunitas <span class="ft-kini" data-hanya="B">sedang dibuka</span></small><b>Versi Perpanjangan</b><em>Khusus perpanjangan SIM A &amp; C, tanpa ujian</em></span>
+        <span class="ft-teks"><small>SIM Komunitas <span class="ft-kini" data-hanya="B">Aktif</span></small><b>Versi Perpanjangan</b><em>Khusus perpanjangan SIM A &amp; C, tanpa ujian</em></span>
         <span class="ft-panah" aria-hidden="true">→</span>
       </a>
       <a class="ft-kartu ft-buku" data-buku href="#" target="_blank" rel="noopener">
         <span class="ft-ikon" aria-hidden="true">📘</span>
-        <span class="ft-teks"><small>Satpas Polresta Banyuwangi</small><b>Buku Digital Interaktif</b><em>Panduan lengkap layanan penerbitan SIM</em></span>
+        <span class="ft-teks"><small>Satpas Polresta Banyuwangi</small><b>Buku Digital Interaktif</b><em>Panduan &amp; simulasi lengkap penerbitan SIM</em></span>
         <span class="ft-panah" aria-hidden="true">↗</span>
       </a>
     </nav>
@@ -425,38 +462,156 @@
   </article>
 </template>
 
+<!-- =======================================================================
+     POP-UP 1: KUIS UJIAN PRAKTIK
+     ======================================================================= -->
 <dialog class="popup" id="popPraktik" aria-labelledby="ppJudul">
   <div class="pp-kepala">
-    <div><span class="pp-kode">B.13</span><h2 id="ppJudul">Kuis Ujian Praktik</h2><p class="kecil" id="ppSub">Lulus atau gagal?</p></div>
-    <button type="button" class="pp-tutup" data-tutup-praktik aria-label="Tutup">✕</button>
+    <div class="pp-identitas">
+      <span class="pp-ikon" id="ppIkon" aria-hidden="true">🏍️</span>
+      <div>
+        <span class="pp-kode" id="ppKode">Latihan Praktik</span>
+        <h2 id="ppJudul">Kuis Ujian Praktik</h2>
+        <p class="kecil" id="ppSub">Tebak apakah peserta lulus atau gagal</p>
+      </div>
+    </div>
+    <button type="button" class="pp-tutup" data-tutup-praktik aria-label="Tutup jendela">✕</button>
   </div>
   <div class="pp-isi" id="ppIsi"></div>
 </dialog>
 
-<!-- Pop-up Kirim Bukti Ujian Teori: muncul sekali per kunjungan di Versi A (Versi Perpanjangan tidak ada ujian teori). -->
-<dialog class="popup pop-bukti" id="popBukti" aria-labelledby="pbJudul" data-hanya="A">
+<!-- =======================================================================
+     POP-UP 2: KIRIM BUKTI UJIAN TEORI (Versi A)
+     ======================================================================= -->
+<dialog class="popup pop-ringkas" id="popBukti" aria-labelledby="pbJudul" data-hanya="A">
   <div class="pp-kepala">
-    <div><span class="pp-kode">SIM Baru</span><h2 id="pbJudul">📤 Kirim Bukti Ujian Teori</h2><p class="kecil">Lulus maupun belum lulus</p></div>
-    <button type="button" class="pp-tutup" data-tutup-bukti aria-label="Tutup">✕</button>
+    <div class="pp-identitas">
+      <span class="pp-ikon" aria-hidden="true">📤</span>
+      <div>
+        <span class="pp-kode">Khusus SIM Baru</span>
+        <h2 id="pbJudul">Kirim Bukti Ujian Teori</h2>
+        <p class="kecil">Lulus maupun belum lulus tetap dikirim</p>
+      </div>
+    </div>
+    <button type="button" class="pp-tutup" data-tutup-bukti aria-label="Tutup jendela">✕</button>
   </div>
   <div class="pp-isi">
-    <p>Sudah ikut <b>ujian teori SIM</b> di lokasi SIM Komunitas? Kirim screenshot hasilnya, <b>lulus maupun belum lulus</b>, supaya petugas bisa langsung mencocokkan data Anda.</p>
-    <p class="kj-segera" id="pbLokasi" hidden></p>
-    <ol class="kecil pb-langkah">
-      <li>Tekan <b>Kirim bukti sekarang</b>.</li>
-      <li>Tulis nomor WhatsApp yang dipakai saat mendaftar.</li>
-      <li>Pilih screenshot hasil ujian teori, tekan <b>Kirim</b>, lalu tunjukkan layar hijau ke petugas.</li>
+    <p class="pp-ringkasan">Sudah selesai mengerjakan <b>ujian teori di HP</b>? Kirim screenshot hasilnya sekarang agar petugas bisa langsung mencocokkan data Anda.</p>
+    <p class="pp-sorot" id="pbLokasi" hidden></p>
+    <ol class="pp-langkah">
+      <li>
+        <span class="pp-no">1</span>
+        <div><b>Siapkan screenshot hasil ujian</b><small>Pastikan nilai dan nama Anda terlihat jelas.</small></div>
+      </li>
+      <li>
+        <span class="pp-no">2</span>
+        <div><b>Masukkan nomor WhatsApp pendaftaran</b><small>Gunakan nomor yang sama saat mengisi formulir daftar.</small></div>
+      </li>
+      <li>
+        <span class="pp-no">3</span>
+        <div><b>Kirim &amp; tunjukkan layar hijau ke petugas</b><small>Setelah terkirim, nomor urut Anda langsung muncul di layar.</small></div>
+      </li>
     </ol>
-    <div class="pb-aksi">
-      <a class="tombol" id="pbKirim" href="bukti/?lok=SIMLING">📤 Kirim bukti sekarang</a>
-      <button type="button" class="tombol garis" data-tutup-bukti>Nanti saja</button>
+    <div class="pp-bawah">
+      <a class="tombol besar penuh" id="pbKirim" href="bukti/?lok=SIMLING">📤 Kirim Bukti Sekarang</a>
+      <button type="button" class="tombol garis penuh" data-tutup-bukti>Nanti Saja</button>
     </div>
-    <p class="kecil redup">Belum ujian? <a href="#teori" data-tutup-bukti>Coba Latihan Teori</a> dulu. Belum lulus? Tetap kirim; setelah ujian ulang, kirim lagi dengan nomor WhatsApp yang sama.</p>
+    <div class="pp-catatan">
+      <span>💡</span>
+      <p class="kecil"><b>Belum ujian teori?</b> <a href="#teori" data-tutup-bukti>Coba Latihan Teori dulu →</a><br>Belum lulus? Tetap kirim; nanti setelah ujian ulang, kirim lagi dengan nomor WhatsApp yang sama.</p>
+    </div>
+  </div>
+</dialog>
+
+<!-- =======================================================================
+     POP-UP 3: PERSIAPAN SEBELUM DAFTAR (Versi A: checklist cepat · Versi B: cek masa berlaku SIM)
+     ======================================================================= -->
+<dialog class="popup pop-ringkas" id="popDaftar" aria-labelledby="pdJudul">
+  <div class="pp-kepala">
+    <div class="pp-identitas">
+      <span class="pp-ikon" aria-hidden="true">📝</span>
+      <div>
+        <span class="pp-kode" id="pdKode">Persiapan Daftar</span>
+        <h2 id="pdJudul">Sebelum Mengisi Formulir</h2>
+        <p class="kecil" id="pdSub">Pastikan hal berikut sudah siap</p>
+      </div>
+    </div>
+    <button type="button" class="pp-tutup" data-tutup-daftar aria-label="Tutup jendela">✕</button>
+  </div>
+  <div class="pp-isi" id="pdIsi"></div>
+</dialog>
+
+<!-- =======================================================================
+     POP-UP 4: PANDUAN SINGKAT & ARTI ISTILAH (untuk masyarakat awam)
+     ======================================================================= -->
+<dialog class="popup pop-ringkas" id="popPanduan" aria-labelledby="pgJudul">
+  <div class="pp-kepala">
+    <div class="pp-identitas">
+      <span class="pp-ikon" aria-hidden="true">💡</span>
+      <div>
+        <span class="pp-kode">Panduan Warga</span>
+        <h2 id="pgJudul">Panduan Singkat SIM Komunitas</h2>
+        <p class="kecil">Penjelasan mudah agar tidak bingung</p>
+      </div>
+    </div>
+    <button type="button" class="pp-tutup" data-tutup-panduan aria-label="Tutup jendela">✕</button>
+  </div>
+  <div class="pp-isi">
+    <div class="pp-blok">
+      <h3>Apa itu SIM Komunitas?</h3>
+      <p class="kecil">Layanan resmi dari <b>Satpas Polresta Banyuwangi</b> yang mendatangi pesantren, kampus, sekolah, dan desa sehingga warga tidak perlu datang jauh ke kantor Satpas.</p>
+    </div>
+    <div class="pp-blok">
+      <h3>Berapa biayanya?</h3>
+      <ul class="pp-daftar-ringkas">
+        <li><b>Pendaftaran online:</b> Gratis (Rp0).</li>
+        <li><b>Biaya resmi negara (PNBP):</b> SIM C Baru Rp100.000 · SIM A Baru Rp120.000 · Perpanjangan SIM C Rp75.000 · Perpanjangan SIM A Rp80.000.</li>
+        <li><b>Penting:</b> Bayar hanya di loket resmi / BRIVA. Jangan pernah membayar ke perorangan atau calo.</li>
+      </ul>
+    </div>
+    <div class="pp-blok">
+      <h3>Arti Istilah Penting</h3>
+      <dl class="pp-istilah">
+        <div><dt>KTP-el</dt><dd>Kartu Tanda Penduduk elektronik (wajib dibawa asli).</dd></div>
+        <div><dt>PNBP</dt><dd>Biaya resmi penerbitan SIM yang masuk ke kas negara.</dd></div>
+        <div><dt>BRIVA</dt><dd>Kode pembayaran resmi Bank BRI untuk membayar PNBP.</dd></div>
+        <div data-hanya="A"><dt>E-AVIS</dt><dd>Aplikasi ujian teori SIM yang bisa dikerjakan dari HP.</dd></div>
+        <div><dt>JKN</dt><dd>Kepesertaan aktif BPJS Kesehatan.</dd></div>
+      </dl>
+    </div>
+    <div class="pp-bawah dua">
+      <a class="tombol" href="#jadwal" data-tutup-panduan>📅 Lihat Jadwal</a>
+      <a class="tombol wa" data-wa href="#" target="_blank" rel="noopener">💬 Tanya Petugas</a>
+    </div>
+  </div>
+</dialog>
+
+<!-- =======================================================================
+     POP-UP 5: BAGIKAN JADWAL (rapi & mudah disalin untuk warga)
+     ======================================================================= -->
+<dialog class="popup pop-ringkas" id="popBagikan" aria-labelledby="pbgJudul">
+  <div class="pp-kepala">
+    <div class="pp-identitas">
+      <span class="pp-ikon" aria-hidden="true">↗</span>
+      <div>
+        <span class="pp-kode">Bagikan Info</span>
+        <h2 id="pbgJudul">Bagikan Jadwal Ini</h2>
+        <p class="kecil" id="pbgSub">Kirim info jadwal ke keluarga atau grup WhatsApp</p>
+      </div>
+    </div>
+    <button type="button" class="pp-tutup" data-tutup-bagikan aria-label="Tutup jendela">✕</button>
+  </div>
+  <div class="pp-isi">
+    <p class="pp-pratinjau" id="pbgTeks"></p>
+    <div class="pp-bawah">
+      <a class="tombol wa besar penuh" id="pbgWa" href="#" target="_blank" rel="noopener">💬 Bagikan lewat WhatsApp</a>
+      <button type="button" class="tombol garis penuh" id="pbgSalin">📋 Salin Teks &amp; Tautan</button>
+    </div>
   </div>
 </dialog>
 
 <div class="offline" id="bannerOffline" role="status" hidden>📴 Anda sedang offline. Jadwal, ketentuan, dan latihan soal tetap bisa dibuka; cek status dan usulan perlu internet.</div>
-<div class="toast" id="toastVersi" role="status" hidden><span>Versi baru portal tersedia.</span><button type="button" class="tombol kecil" id="muatUlang">Muat ulang</button></div>
+<div class="toast" id="toastVersi" role="status" hidden><span>✨ Tampilan atau data baru portal tersedia.</span><button type="button" class="tombol kecil" id="muatUlang">Muat ulang</button></div>
 
 <script src="config.js"></script>
 <script src="app.js"></script>

@@ -11,6 +11,8 @@
   if (versi === 'B') {
     var m = document.querySelector('link[rel="manifest"]');
     if (m) m.setAttribute('href', 'manifest-perpanjangan.webmanifest');
+    var tc = document.querySelector('meta[name="theme-color"]');
+    if (tc) tc.setAttribute('content', '#143d2d');
     document.title = 'SIM Perpanjangan Komunitas Banyuwangi';
   }
 })();

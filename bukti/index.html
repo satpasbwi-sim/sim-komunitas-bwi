@@ -2,9 +2,9 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1f3864">
+<meta name="theme-color" content="#13294b">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>Kirim Bukti Ujian Teori – SIM Komunitas</title>
 <link rel="icon" href="../img/ikon-192.png">
@@ -16,52 +16,161 @@
   Google agar tetap bisa dibuka di HP yang login dengan beberapa akun Google.
 -->
 <style>
-  :root { --biru: #1f3864; --emas: #c9a227; --hijau: #1e7b34; --merah: #b3261e; --abu: #5f6368; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #eef2f8; color: #1b1b1b; }
-  header { background: var(--biru); color: #fff; padding: 18px 16px 14px; border-bottom: 4px solid var(--emas); }
-  header h1 { margin: 0; font-size: 20px; }
-  header p { margin: 4px 0 0; font-size: 14px; opacity: .9; }
-  main { max-width: 480px; margin: 0 auto; padding: 16px; }
-  .kartu { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
-  .kartu h2 { margin: 0 0 10px; font-size: 16px; color: var(--biru); }
-  label { display: block; font-size: 14px; margin-bottom: 6px; }
-  input[type=tel], input[type=text] { width: 100%; font-size: 18px; padding: 12px; border: 1px solid #b8c0cc; border-radius: 8px; }
-  button { width: 100%; font-size: 17px; font-weight: 600; padding: 14px; border: 0; border-radius: 10px; margin-top: 10px; cursor: pointer; font-family: inherit; }
+  :root {
+    --biru: #13294b; --biru-2: #1e3f73; --biru-lunak: #ebf1fa;
+    --emas: #c59b27; --emas-muda: #fbf5e2;
+    --hijau: #166534; --hijau-cerah: #15803d; --merah: #b91c1c; --merah-muda: #fef2f2;
+    --latar: #f7f8fb; --kartu: #ffffff; --teks: #0f172a; --abu: #526075; --garis: #e2e8f0;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--latar);
+    color: var(--teks);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    background: var(--biru);
+    color: #fff;
+    padding: calc(18px + env(safe-area-inset-top)) 16px 16px;
+    border-bottom: 3px solid var(--emas);
+  }
+  .kepala-isi { max-width: 480px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+  .kepala-isi img { width: 34px; height: 37px; object-fit: contain; flex: none; }
+  header h1 { margin: 0; font-size: 1.15rem; font-weight: 800; letter-spacing: -.01em; }
+  header p { margin: 3px 0 0; font-size: .82rem; opacity: .85; }
+  main { max-width: 480px; margin: 0 auto; padding: 20px 16px 16px; }
+  .kartu {
+    background: var(--kartu);
+    border: 1px solid var(--garis);
+    border-radius: 20px;
+    padding: 22px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.06);
+  }
+  .langkah-pil {
+    display: inline-block;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #9a5204;
+    background: var(--emas-muda);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .kartu h2 { margin: 0 0 8px; font-size: 1.18rem; color: var(--teks); letter-spacing: -.015em; }
+  label { display: block; font-size: .92rem; color: var(--abu); margin-bottom: 10px; }
+  input[type=tel], input[type=text] {
+    width: 100%;
+    font-size: 1.05rem;
+    padding: 13px 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    background: var(--latar);
+    color: var(--teks);
+    font-family: inherit;
+  }
+  input[type=tel]:focus, input[type=text]:focus {
+    outline: none;
+    border-color: var(--biru-2);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(30, 63, 115, .16);
+  }
+  button {
+    width: 100%;
+    font-size: .98rem;
+    font-weight: 700;
+    padding: 14px 16px;
+    border: 1.5px solid transparent;
+    border-radius: 13px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: opacity .15s, background .15s;
+  }
   .utama { background: var(--biru); color: #fff; }
-  .kedua { background: #e3e8f0; color: var(--biru); }
-  button:disabled { opacity: .5; }
-  .catatan { font-size: 13px; color: var(--abu); margin: 8px 0 0; }
-  .salah { color: var(--merah); font-size: 14px; margin-top: 8px; }
-  .nama { font-size: 18px; font-weight: 700; margin: 4px 0; }
-  img#pratinjau { width: 100%; border-radius: 8px; margin-top: 10px; display: none; border: 1px solid #d0d5dd; }
-  .pilih { display: block; text-align: center; background: #e3e8f0; color: var(--biru); font-weight: 600; padding: 14px; border-radius: 10px; font-size: 17px; cursor: pointer; }
+  .kedua { background: #fff; color: var(--biru); border-color: #cbd5e1; }
+  button:disabled { opacity: .48; cursor: not-allowed; }
+  .catatan { font-size: .88rem; color: var(--abu); margin: 0 0 12px; }
+  .salah { color: var(--merah); font-size: .88rem; font-weight: 600; margin-top: 8px; }
+  .kotak-nama {
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--biru-lunak);
+    border: 1px solid #d5e2f5;
+    margin: 12px 0 8px;
+  }
+  .nama { font-size: 1.15rem; font-weight: 800; color: var(--biru); margin: 0 0 2px; }
+  .sub-nama { font-size: .88rem; color: var(--abu); }
+  img#pratinjau { width: 100%; border-radius: 12px; margin-top: 12px; display: none; border: 1px solid var(--garis); }
+  .pilih {
+    display: block;
+    text-align: center;
+    background: var(--biru-lunak);
+    color: var(--biru);
+    border: 1.5px dashed #93b0dc;
+    font-weight: 700;
+    padding: 16px;
+    border-radius: 14px;
+    font-size: .98rem;
+    cursor: pointer;
+    margin-bottom: 0;
+  }
   .pilih input { display: none; }
-  #selesai { display: none; position: fixed; inset: 0; background: var(--hijau); color: #fff; text-align: center; padding: 48px 20px; overflow-y: auto; }
-  #selesai .centang { font-size: 72px; line-height: 1; }
-  #selesai .no { font-size: 64px; font-weight: 800; margin: 12px 0; }
-  #selesai p { font-size: 18px; margin: 6px 0; }
-  .tutup { text-align: center; padding: 40px 16px; }
-  .memuat { text-align: center; padding: 40px 16px; color: var(--abu); }
-  footer { text-align: center; font-size: 13px; color: var(--abu); padding: 4px 16px 24px; }
-  footer a { color: var(--biru); }
+  #selesai {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(180deg, var(--hijau), var(--hijau-cerah));
+    color: #fff;
+    text-align: center;
+    padding: 56px 24px;
+    overflow-y: auto;
+  }
+  #selesai .centang {
+    display: inline-grid;
+    place-items: center;
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.18);
+    font-size: 46px;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  #selesai .no { font-size: 56px; font-weight: 800; margin: 10px 0; letter-spacing: -.02em; }
+  #selesai p { font-size: 1.08rem; margin: 6px 0; }
+  .tutup { text-align: center; padding: 32px 18px; }
+  .memuat { text-align: center; padding: 36px 18px; color: var(--abu); font-weight: 600; }
+  footer { text-align: center; font-size: .85rem; color: var(--abu); padding: 4px 16px 28px; }
+  footer a { color: var(--biru); font-weight: 600; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
 <header>
-  <h1>Kirim Bukti Ujian Teori</h1>
-  <p id="sub">SIM Komunitas · Satlantas Polresta Banyuwangi</p>
+  <div class="kepala-isi">
+    <img src="../img/logo-lantas-baru.webp" alt="">
+    <div>
+      <h1>Kirim Bukti Ujian Teori</h1>
+      <p id="sub">SIM Komunitas · Satpas Polresta Banyuwangi</p>
+    </div>
+  </div>
 </header>
-<main id="isi"><div class="kartu memuat">Memeriksa QR…</div></main>
-<footer><a href="../">Portal SIM Komunitas Banyuwangi</a></footer>
+<main id="isi"><div class="kartu memuat">Memeriksa lokasi layanan…</div></main>
+<footer><a href="../">← Kembali ke Portal SIM Komunitas</a></footer>
 
 <div id="selesai">
   <div class="centang">✓</div>
-  <p style="font-size:24px;font-weight:700">Terkirim</p>
+  <p style="font-size:24px;font-weight:800">Bukti Berhasil Terkirim</p>
   <div class="no" id="noUrut"></div>
   <p id="namaSelesai"></p>
-  <p><b>Tunjukkan layar ini ke petugas.</b></p>
-  <p id="catatanSelesai" style="font-size:15px;opacity:.9"></p>
+  <p><b>Tunjukkan layar hijau ini ke petugas.</b></p>
+  <p id="catatanSelesai" style="font-size:15px;opacity:.92;max-width:360px;margin:12px auto 0"></p>
 </div>
 
 <script>
@@ -86,12 +195,12 @@ function panggil(aksi, data) {
 }
 
 function tutup(judul, pesan) {
-  isi.innerHTML = '<div class="kartu tutup"><h2>' + aman(judul) + '</h2><p>' + aman(pesan) + '</p></div>';
+  isi.innerHTML = '<div class="kartu tutup"><h2>' + aman(judul) + '</h2><p class="catatan">' + aman(pesan) + '</p></div>';
 }
 
 function mulai() {
   var q = new URLSearchParams(location.search);
-  isi.innerHTML = '<div class="kartu memuat">Memeriksa QR…</div>';
+  isi.innerHTML = '<div class="kartu memuat">Memeriksa lokasi layanan…</div>';
   panggil('cek', { kode: q.get('lok') || '', tgl: q.get('tgl') || '' }).then(function (h) {
     if (!h.ok) { tutup('QR tidak dapat dipakai', h.alasan); return; }
     INFO = h;
@@ -99,8 +208,8 @@ function mulai() {
     langkahWa();
   }).catch(function (e) {
     isi.innerHTML = '';
-    var k = el('<div class="kartu tutup"><h2>Halaman belum bisa dimuat</h2><p></p>' +
-      '<button class="utama">Coba lagi</button></div>');
+    var k = el('<div class="kartu tutup"><h2>Halaman belum bisa dimuat</h2><p class="catatan"></p>' +
+      '<button class="utama">Coba Lagi</button></div>');
     k.querySelector('p').textContent = e.message;
     k.querySelector('button').onclick = mulai;
     isi.appendChild(k);
@@ -109,48 +218,48 @@ function mulai() {
 
 function langkahWa() {
   isi.innerHTML = '';
-  var k = el('<div class="kartu"><h2>1. Nomor WhatsApp pendaftaran</h2>' +
+  var k = el('<div class="kartu"><span class="langkah-pil">Langkah 1 dari 3</span><h2>Masukkan Nomor WhatsApp</h2>' +
     '<label for="wa">Tulis nomor WhatsApp yang Anda pakai saat mendaftar SIM Komunitas.</label>' +
     '<input id="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="Contoh: 081234567890">' +
     '<div class="salah" id="salahWa"></div>' +
-    '<button class="utama" id="lanjut">Lanjut</button></div>');
+    '<button class="utama" id="lanjut">Lanjut →</button></div>');
   isi.appendChild(k);
   var wa = k.querySelector('#wa'), btn = k.querySelector('#lanjut');
   wa.value = keadaan.wa;
   btn.onclick = function () {
     var n = wa.value.replace(/\D/g, '');
     if (n.length < 9) { k.querySelector('#salahWa').textContent = 'Nomor terlalu pendek. Contoh: 081234567890'; return; }
-    btn.disabled = true; btn.textContent = 'Mencari…';
+    btn.disabled = true; btn.textContent = 'Mencari data…';
     keadaan.wa = wa.value;
     panggil('cari', { wa: wa.value, kode: INFO.kode, tgl: INFO.tgl })
       .then(langkahKonfirmasi)
-      .catch(function (e) { btn.disabled = false; btn.textContent = 'Lanjut'; k.querySelector('#salahWa').textContent = e.message; });
+      .catch(function (e) { btn.disabled = false; btn.textContent = 'Lanjut →'; k.querySelector('#salahWa').textContent = e.message; });
   };
 }
 
 function langkahKonfirmasi(h) {
   isi.innerHTML = '';
   if (h.cocok) {
-    var k = el('<div class="kartu"><h2>2. Apakah ini Anda?</h2>' +
-      '<div class="nama">' + aman(h.nama) + '</div><div>' + aman(h.sim) + ' Baru</div>' +
-      '<button class="utama" id="ya">Ya, benar</button><button class="kedua" id="bukan">Bukan saya</button></div>');
+    var k = el('<div class="kartu"><span class="langkah-pil">Langkah 2 dari 3</span><h2>Apakah ini data Anda?</h2>' +
+      '<div class="kotak-nama"><div class="nama">' + aman(h.nama) + '</div><div class="sub-nama">' + aman(h.sim) + ' Baru</div></div>' +
+      '<button class="utama" id="ya">Ya, Benar Ini Saya</button><button class="kedua" id="bukan">Bukan Saya</button></div>');
     isi.appendChild(k);
     k.querySelector('#ya').onclick = function () { keadaan.bukanSaya = false; langkahGambar(); };
     k.querySelector('#bukan').onclick = function () { keadaan.bukanSaya = true; langkahNama(); };
   } else {
     keadaan.bukanSaya = true;
-    langkahNama('Nomor ini tidak ditemukan di daftar pendaftar. Tidak apa-apa, bukti tetap diterima dan akan dicek petugas.');
+    langkahNama('Nomor ini tidak ditemukan di daftar pendaftar. Tidak apa-apa, bukti tetap diterima dan akan dicocokkan petugas.');
   }
 }
 
 function langkahNama(pesan) {
   isi.innerHTML = '';
-  var k = el('<div class="kartu"><h2>2. Nama lengkap</h2>' +
-    (pesan ? '<p class="catatan" style="margin-top:0">' + aman(pesan) + '</p>' : '') +
-    '<label for="nama">Tulis nama lengkap sesuai KTP.</label>' +
-    '<input id="nama" type="text" autocomplete="name" maxlength="80">' +
+  var k = el('<div class="kartu"><span class="langkah-pil">Langkah 2 dari 3</span><h2>Tulis Nama Lengkap</h2>' +
+    (pesan ? '<p class="catatan">' + aman(pesan) + '</p>' : '') +
+    '<label for="nama">Tulis nama lengkap Anda sesuai KTP.</label>' +
+    '<input id="nama" type="text" autocomplete="name" maxlength="80" placeholder="Nama lengkap sesuai KTP">' +
     '<div class="salah" id="salahNama"></div>' +
-    '<button class="utama" id="lanjut">Lanjut</button><button class="kedua" id="ulang">Ganti nomor WhatsApp</button></div>');
+    '<button class="utama" id="lanjut">Lanjut →</button><button class="kedua" id="ulang">Ganti Nomor WhatsApp</button></div>');
   isi.appendChild(k);
   k.querySelector('#nama').value = keadaan.nama;
   k.querySelector('#lanjut').onclick = function () {
@@ -180,12 +289,12 @@ function perkecil(file) {
 
 function langkahGambar() {
   isi.innerHTML = '';
-  var k = el('<div class="kartu"><h2>3. Screenshot hasil ujian teori</h2>' +
-    '<p class="catatan" style="margin-top:0">Pilih screenshot hasil ujian teori dari galeri HP Anda.</p>' +
-    '<label class="pilih">Pilih gambar<input id="berkas" type="file" accept="image/*"></label>' +
+  var k = el('<div class="kartu"><span class="langkah-pil">Langkah 3 dari 3</span><h2>Pilih Screenshot Hasil Ujian</h2>' +
+    '<p class="catatan">Pilih gambar screenshot hasil ujian teori E-AVIS dari galeri HP Anda.</p>' +
+    '<label class="pilih">📷 Pilih Gambar dari Galeri<input id="berkas" type="file" accept="image/*"></label>' +
     '<img id="pratinjau" alt="Pratinjau screenshot">' +
     '<div class="salah" id="salahGambar"></div>' +
-    '<button class="utama" id="kirim" disabled>Kirim</button>' +
+    '<button class="utama" id="kirim" disabled>📤 Kirim Bukti Sekarang</button>' +
     '<button class="kedua" id="kembali">Kembali</button></div>');
   isi.appendChild(k);
   var btn = k.querySelector('#kirim'), salah = k.querySelector('#salahGambar'), prat = k.querySelector('#pratinjau');
@@ -204,11 +313,11 @@ function langkahGambar() {
     }).catch(function (e) { salah.textContent = e.message; });
   };
   btn.onclick = function () {
-    btn.disabled = true; btn.textContent = 'Mengirim…';
+    btn.disabled = true; btn.textContent = 'Mengirim bukti…';
     panggil('kirim', { kode: INFO.kode, tgl: INFO.tgl, wa: keadaan.wa, bukanSaya: keadaan.bukanSaya,
       nama: keadaan.nama, tipe: keadaan.tipe, data: keadaan.data })
       .then(selesai)
-      .catch(function (e) { btn.disabled = false; btn.textContent = 'Kirim'; salah.textContent = 'Gagal mengirim: ' + e.message; });
+      .catch(function (e) { btn.disabled = false; btn.textContent = '📤 Kirim Bukti Sekarang'; salah.textContent = 'Gagal mengirim: ' + e.message; });
   };
 }
 
