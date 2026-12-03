@@ -161,7 +161,7 @@ p { margin-top: 0; }
   padding-top: 7px;
   padding-bottom: 6px;
 }
-.atas .logo { width: 27px; height: 29px; }
+.atas .logo { width: 32px; height: 31px; }
 .merek {
   display: flex;
   align-items: center;
@@ -276,7 +276,7 @@ p { margin-top: 0; }
 @media (max-width: 600px) {
   .wrap { padding: 0 14px; }
   .atas-isi { padding-top: 6px; padding-bottom: 5px; }
-  .atas .logo { width: 24px; height: 26px; }
+  .atas .logo { width: 28px; height: 27px; }
   .merek b { font-size: .82rem; }
   .merek small { font-size: .63rem; }
   .teks-atas { display: none; }

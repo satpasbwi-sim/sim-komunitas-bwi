@@ -85,5 +85,5 @@ style.css             tampilan (terang/gelap)
 app.js                logika (tanpa pustaka luar)
 config.js             pengaturan: URL API, formulir, WhatsApp, jadwal cadangan, tarif
 apps-script/          kode Apps Script untuk spreadsheet (tidak dijalankan oleh GitHub)
-img/                  ikon & logo (dari Buku Digital)
+img/                  ikon & logo SIM Komunitas
 ```

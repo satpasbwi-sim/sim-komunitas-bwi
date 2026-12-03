@@ -7,13 +7,13 @@
    - Gambar, ikon, PDF, font, bank soal      → cache dulu, diperbarui diam-diam di belakang
    - Apps Script (kuota, cek status, usulan) → selalu jaringan, TIDAK disimpan (data pribadi & angka langsung)
    Naikkan VERSI bila daftar PRECACHE berubah. */
-var VERSI = 'simkom-v14';
+var VERSI = 'simkom-v15';
 var CACHE = VERSI + '-inti';
 var PRECACHE = [
   './', 'index.html', 'style.css', 'app.js', 'config.js', 'versi.js', 'manifest.webmanifest', 'manifest-perpanjangan.webmanifest',
   'perpanjangan/', 'perpanjangan/index.html',
   'img/ikon-192.png', 'img/ikon-512.png', 'img/ikon-maskable-512.png', 'img/ikon-apple-180.png',
-  'img/logo-lantas-baru.webp', 'img/sampul-lengkap-1000.webp', 'img/sampul-perpanjangan-1000.webp', 'img/qr-portal.svg',
+  'img/logo-sim-komunitas.webp', 'img/sampul-lengkap-1000.webp', 'img/sampul-perpanjangan-1000.webp', 'img/qr-portal.svg',
   'unduhan/ketentuan-sim-komunitas.html', 'unduhan/Ketentuan-Peserta-SIM-Komunitas-Banyuwangi.pdf',
   'unduhan/panduan-koordinator.html', 'unduhan/Panduan-Koordinator-SIM-Komunitas-Banyuwangi.pdf'
 ];
