@@ -611,7 +611,7 @@
       fst.nik.value = '';
     }).catch(function () {
       out.replaceChildren(h('div', { class: 'hasil gagal' }, 'Server tidak menjawab. Periksa sinyal internet lalu coba lagi.'));
-    }).finally(function () { tombol.disabled = false; tombol.textContent = 'Cek status'; });
+    }).finally(function () { tombol.disabled = false; tombol.textContent = '🔎 Cek Status Saya'; });
   });
 
   function kartuStatus(r) {
@@ -671,7 +671,7 @@
         tampilSoal();
       })
       .catch(function () {
-        btn.disabled = false; btn.textContent = '▶ Mulai latihan kilat';
+        btn.disabled = false; btn.textContent = '▶ Mulai Latihan Kilat';
         $('#kuisInfo').textContent = 'Soal belum bisa dimuat. Periksa internet, atau buka simulasi lengkap di Buku Digital.';
       });
   });
@@ -807,7 +807,7 @@
           h('div', { class: 'baris-aksi' }, tombolWa(d, '💬 Kabari petugas juga lewat WhatsApp'))));
         fu.reset(); fu.tanggal.min = tambahHari(hariIni(), 7); aturPerkiraan(); aturJenisLain();
       }).catch(function () { gagal(); })
-        .finally(function () { tombol.disabled = false; tombol.textContent = '📍 Kirim usulan'; out.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
+        .finally(function () { tombol.disabled = false; tombol.textContent = '📍 Kirim Usulan Lokasi'; out.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
     });
   }
   // =========================================================================
@@ -979,8 +979,8 @@
           ambil('praktik_' + gol, 0) ? h('p', { class: 'kecil redup' }, 'Skor terbaik Anda: ' + ambil('praktik_' + gol, 0) + ' / 8') : null),
         h('button', { type: 'button', class: 'tombol', onclick: function () { bukaKuisPraktik(); } }, '▶ Mulai kuis')),
       h('div', { class: 'pp-aksi' },
-        h('a', { class: 'tombol kecil garis', href: d.video, target: '_blank', rel: 'noopener' }, '▶️ Video tutorial'),
-        h('a', { class: 'tombol kecil garis', href: K.BUKU_URL + '#' + d.simulasi, target: '_blank', rel: 'noopener' }, '🎮 Simulasi lengkap di Buku Digital')));
+        h('a', { class: 'tombol garis', href: d.video, target: '_blank', rel: 'noopener' }, '▶️ Video tutorial'),
+        h('a', { class: 'tombol garis', href: K.BUKU_URL + '#' + d.simulasi, target: '_blank', rel: 'noopener' }, '🎮 Simulasi lengkap di Buku Digital')));
   }
   function mulaiKuisPraktik() {
     kuisP = { soal: acak(PRAKTIK[golAktif].kuis).slice(0, 8), i: 0, skor: 0 };
