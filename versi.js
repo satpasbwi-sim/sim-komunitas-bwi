@@ -10,7 +10,7 @@
   window.SIMKOM_VERSI = versi;
   if (versi === 'B') {
     var m = document.querySelector('link[rel="manifest"]');
-    if (m) m.setAttribute('href', 'manifest-perpanjangan.webmanifest');
+    if (m) m.setAttribute('href', 'manifest-perpanjangan.webmanifest?v=2');
     var tc = document.querySelector('meta[name="theme-color"]');
     if (tc) tc.setAttribute('content', '#143d2d');
     document.title = 'SIM Perpanjangan Komunitas Banyuwangi';
