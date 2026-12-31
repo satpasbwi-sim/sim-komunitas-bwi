@@ -1482,6 +1482,8 @@ html.kunci-gulir { overflow: hidden; }
 /* Tombol aksi bawah pop-up */
 .pp-bawah { display: grid; gap: 9px; margin-top: 2px; }
 .pp-bawah.dua { grid-template-columns: 1fr 1fr; }
+.pb-kirim { display: grid; gap: 9px; }
+.pb-kirim:empty { display: none; }
 .pp-bawah .tombol { width: 100%; }
 
 /* Kotak catatan tips lembut di bawah pop-up */

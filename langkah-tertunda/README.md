@@ -1,6 +1,6 @@
 # Langkah yang Belum Dilaksanakan – SIM Komunitas
 
-Dicatat 4 November 2026, diperbarui 5 November 2026 (setelah kegiatan UNIBA). Centang `[x]` bila sudah selesai.
+Dicatat 4 November 2026, diperbarui 31 Desember 2026. Centang `[x]` bila sudah selesai.
 Semua langkah Apps Script dikerjakan dengan akun **satpasbwi@gmail.com** di https://script.google.com.
 
 ---
@@ -19,7 +19,7 @@ Semua langkah Apps Script dikerjakan dengan akun **satpasbwi@gmail.com** di http
 
 ## B. Setelah pendaftaran UNIBA ditutup
 
-- [ ] **4. Pasang Jadwal Layanan "satu klik"** (project *SIM Komunitas - API Portal Publik*)
+- [x] **4. Pasang Jadwal Layanan "satu klik"** (project *SIM Komunitas - API Portal Publik*)
   1. Ganti isi `Code.gs` dengan [`apps-script/PortalPublik.gs`](../apps-script/PortalPublik.gs) terbaru (sudah termasuk perbaikan nomor WhatsApp berawalan 0).
   2. **+ → Skrip** → `JadwalLayanan` → tempel [`apps-script/JadwalLayanan.gs`](../apps-script/JadwalLayanan.gs) → Simpan.
   3. Jalankan **`pasangJadwalLayanan`** → Izinkan.
@@ -32,6 +32,7 @@ Semua langkah Apps Script dikerjakan dengan akun **satpasbwi@gmail.com** di http
 ## C. Setelah kegiatan UNIBA selesai (mulai Jumat 6 Nov)
 
 - [ ] **6. Langkah 4 – project Kuota Otomatis (v2) membaca sheet "Jadwal Layanan"** *(kode siap 5 Nov 2026)*
+  - ⚠️ **JANGAN dijalankan apa adanya.** Project v2 sudah diubah langsung pada 10–14 Nov (SMAN 1 Giri & SMK 17 Genteng, `tutup: true`, `PESAN_TUTUP`); menempel file ini akan menghapusnya. Gabungkan dulu dengan kode terbaru dari editor.
   - **Syarat:** langkah 4 bagian B (JadwalLayanan.gs + `pasangJadwalLayanan`) sudah dijalankan, sehingga sheet **Jadwal Layanan** ada.
   1. Buka project **SIM Komunitas - Kuota Otomatis (v2, 2 Nov 2026)**: https://script.google.com/d/1s5wmRwgbqSlLGhELCJ6iHXz5l56N00Cgdxmc0l11LgRMx2aPW7tPwqzI/edit
   2. Salin dulu isi `Kode.gs` yang lama ke dokumen cadangan (untuk berjaga-jaga).
@@ -47,7 +48,7 @@ Semua langkah Apps Script dikerjakan dengan akun **satpasbwi@gmail.com** di http
 
 ## D. Tertunda lainnya
 
-- [ ] **9. Deployment baru "SIM Komunitas - Kirim Bukti Ujian Teori"** (percepatan kiriman, 1 Nov): *Terapkan → Kelola penerapan → ✏️ → Versi baru → Terapkan*. Pastikan pemicu `perbaruiRekapBerkala` (tiap 5 menit) ada di ⏰ Pemicu.
+- [ ] **9. Deployment baru "SIM Komunitas - Kirim Bukti Ujian Teori"** (percepatan kiriman 1 Nov + batas hari & jam layanan 12 Nov; dicek 31 Des: **belum diterapkan**): *Terapkan → Kelola penerapan → ✏️ → Versi baru → Terapkan*. Pastikan pemicu `perbaruiRekapBerkala` (tiap 5 menit) ada di ⏰ Pemicu.
 - [ ] **10. Periksa isi oleh petugas** sebelum disebarkan luas:
   - PDF **Ketentuan Peserta** (`unduhan/Ketentuan-Peserta-SIM-Komunitas-Banyuwangi.pdf`) – rujukan pasal Perpol 5/2021 jo. Perpol 2/2023 diambil dari Buku Digital, belum dicocokkan dengan naskah resmi.
   - **Kuis SIM A** di pop-up Latihan Ujian Praktik (disusun dari ketentuan Kep/105/VIII/2023 di Buku Digital).
@@ -56,7 +57,7 @@ Semua langkah Apps Script dikerjakan dengan akun **satpasbwi@gmail.com** di http
 - [ ] **12. Uji tombol "📲 Pasang"** (PWA) di HP Android (Chrome) dan iPhone (Safari → Bagikan → Tambahkan ke Layar Utama).
 - [ ] **13. (Opsional) Formulir pendaftaran langsung di portal** (Cara A): kirim *link isian otomatis* Google Form dan beri tahu apakah pertanyaan foto KTP wajib.
 - [ ] **14. (Opsional) Inovasi berikutnya:** tiket QR pendaftar, info antrean hari H, angka capaian terbuka, daftar pengingat WhatsApp H-1.
-- [ ] **15. (Opsional) Tautkan portal dari Buku Digital** halaman B.19 SIM Komunitas (perlu izin tulis repo `bukusimbwi`).
+- [x] **15. Tautkan portal dari Buku Digital**: tautan ada di B.12 (halaman B.19 sudah dihapus 11 Nov).
 
 ---
 

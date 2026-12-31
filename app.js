@@ -54,7 +54,6 @@
   document.querySelectorAll('[data-wa-teks]').forEach(function (s) { s.textContent = K.WA_TAMPIL; });
   document.querySelectorAll('[data-buku]').forEach(function (a) { a.href = K.BUKU_URL; });
   document.querySelectorAll('[data-buku-teori]').forEach(function (a) { a.href = K.BUKU_TEORI; });
-  document.querySelectorAll('[data-buku-komunitas]').forEach(function (a) { a.href = K.BUKU_KOMUNITAS; });
 
   // ---- tema ----------------------------------------------------------------
   var tema = ambil('tema', null);
@@ -137,6 +136,7 @@
   // 1. JADWAL & KUOTA
   // =========================================================================
   var jadwalTerkini = [];
+  var jadwalLangsung = false;   // true bila jadwal terakhir benar-benar dari server (bukan simpanan / cadangan)
   var STATUS_TEKS = { buka: 'Pendaftaran dibuka', segera: 'Segera dibuka', penuh: 'Kuota penuh', tutup: 'Pendaftaran ditutup', selesai: 'Selesai', menyusul: 'Tanggal menyusul' };
 
   function statusLokal(j) {
@@ -152,8 +152,10 @@
     janji.then(function (d) {
       if (!d.ok) throw new Error(d.pesan);
       simpan('jadwal_terakhir', { jadwal: d.jadwal, diperbarui: d.diperbarui });
+      jadwalLangsung = true;
       tampilkanJadwal(d.jadwal, 'Sisa kuota diperbarui ' + d.diperbarui + '.');
     }).catch(function () {
+      jadwalLangsung = false;
       var akhir = ambil('jadwal_terakhir', null);   // data terakhir yang berhasil dimuat (untuk mode offline)
       if (akhir && akhir.jadwal) {
         tampilkanJadwal(akhir.jadwal, (navigator.onLine === false ? '📴 Offline – ' : '') + 'menampilkan data terakhir (' + akhir.diperbarui + '). Angka kuota bisa sudah berubah.');
@@ -277,8 +279,8 @@
     if (j.status === 'buka') {
       aksi.appendChild(h('button', { class: 'tombol kecil', type: 'button', 'aria-haspopup': 'dialog', onclick: function () { bukaPopDaftar(j); } }, '📝 Daftar sekarang'));
     }
-    if (j.status !== 'selesai' && beda <= 1 && VERSI === 'A' && j.layanan !== 'perpanjangan') {
-      aksi.appendChild(h('a', { class: 'tombol kecil garis', href: K.BUKTI_URL + encodeURIComponent(j.kode) + '&tgl=' + j.tanggal }, '📤 Kirim bukti teori'));
+    if (j.status !== 'selesai' && beda === 0 && VERSI === 'A' && j.layanan !== 'perpanjangan') {
+      aksi.appendChild(h('a', { class: 'tombol kecil garis', href: tautanBukti(j) }, '📤 Kirim bukti teori'));
     }
     if (j.status !== 'selesai' && /^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps)/.test(j.maps || '')) {
       aksi.appendChild(h('a', { class: 'tombol kecil garis', href: j.maps, target: '_blank', rel: 'noopener' }, '🧭 Petunjuk arah'));
@@ -293,23 +295,49 @@
   // ---- pop-up Kirim Bukti Ujian Teori ---------------------------------------
   // Muncul otomatis sekali per kunjungan (Versi A saja) HANYA pada hari layanan (ada lokasi hari ini yang belum
   // selesai), supaya pengunjung baru tidak langsung disodori kirim bukti. Di hari lain cukup lewat menu Kirim Bukti.
-  // Tombolnya memakai QR lokasi hari ini; dari menu di hari lain QR tetap SIMLING (bukti dicocokkan lewat nomor WA).
+  // Tombolnya memakai QR lokasi hari ini (satu tombol per lokasi). Di hari lain tombol kirim disembunyikan dan diganti
+  // keterangan, karena bukti hanya diterima pada hari & jam layanan (aturan 12 Nov 2026; QR tetap SIMLING dinonaktifkan).
   var popBukti = $('#popBukti');
+  function tautanBukti(j) { return K.BUKTI_URL + encodeURIComponent(j.kode) + '&tgl=' + j.tanggal; }
+  /** Lokasi SIM Baru yang layanannya hari ini dan belum selesai. */
+  function lokasiBuktiHariIni() {
+    var kini = hariIni();
+    return jadwalTerkini.filter(function (j) { return j.tanggal === kini && statusLokal(j) !== 'selesai' && j.layanan !== 'perpanjangan'; });
+  }
   function jadwalPopBukti() {
+    if (popBukti && popBukti.open) isiPopBukti();   // jadwal baru selesai dimuat saat pop-up sudah terbuka
     if (VERSI !== 'A' || !popBukti || jadwalPopBukti.sudah) return;
     jadwalPopBukti.sudah = true;
-    var kini = hariIni();
-    if (!jadwalTerkini.some(function (j) { return j.tanggal === kini && j.status !== 'selesai'; })) return;
+    if (!lokasiBuktiHariIni().length) return;
     try { if (sessionStorage.getItem('simkom_pop_bukti')) return; sessionStorage.setItem('simkom_pop_bukti', '1'); } catch (e) { /* mode privat */ }
     setTimeout(function () { if (!document.querySelector('dialog[open]')) bukaPopBukti(); }, 1500);
   }
   function bukaPopBukti() {
     if (!popBukti || popBukti.open) return;
-    var kini = hariIni(), lok = jadwalTerkini.filter(function (j) { return j.tanggal === kini && j.status !== 'selesai'; })[0];
-    $('#pbKirim').href = K.BUKTI_URL + (lok ? encodeURIComponent(lok.kode) + '&tgl=' + lok.tanggal : 'SIMLING');
-    $('#pbLokasi').hidden = !lok;
-    if (lok) $('#pbLokasi').textContent = '📍 Layanan Hari Ini: ' + lok.nama + ' (' + (lok.mulai || '08:00') + '–' + (lok.selesai || '15:00') + ' WIB)';
+    isiPopBukti();
     bukaDialog(popBukti);
+  }
+  function isiPopBukti() {
+    var lok = lokasiBuktiHariIni(), info = $('#pbLokasi');
+    info.hidden = false;
+    $('#pbKirim').replaceChildren.apply($('#pbKirim'), lok.map(function (j) {
+      return h('a', { class: 'tombol besar penuh', href: tautanBukti(j) }, '📤 Kirim Bukti' + (lok.length > 1 ? ' – ' + j.nama : ' Sekarang'));
+    }));
+    if (lok.length) {
+      info.textContent = '📍 Layanan Hari Ini: ' + lok.map(function (j) {
+        return j.nama + ' (' + (j.mulai || '08:00') + '–' + (j.selesai || '15:00') + ' WIB)';
+      }).join(' · ');
+      return;
+    }
+    if (!jadwalLangsung) {
+      info.textContent = '⏳ Jadwal hari ini belum termuat. Periksa internet lalu buka lagi menu ini, atau pindai QR di lokasi layanan.';
+      return;
+    }
+    var kini = hariIni();
+    var nanti = jadwalTerkini.filter(function (j) { return j.tanggal > kini && j.layanan !== 'perpanjangan'; })[0];
+    info.textContent = '🗓️ Saat ini tidak ada layanan yang berlangsung. Bukti hanya bisa dikirim pada hari dan jam layanan. ' +
+      (nanti ? 'Layanan berikutnya: ' + nanti.nama + ', ' + tglPanjang(nanti.tanggal) + ' (' + (nanti.mulai || '08:00') + '–' + (nanti.selesai || '15:00') + ' WIB). ' : '') +
+      'Simpan dulu screenshot hasil ujian Anda.';
   }
   // tombol tetap "Kirim bukti ujian teori" (Beranda, menu, Jadwal, Latihan Teori) & tautan langsung …/#bukti
   document.addEventListener('click', function (e) {
@@ -322,7 +350,7 @@
   }
   pasangDialog(popBukti, '[data-tutup-bukti]');
   if (popBukti) {
-    $('#pbKirim').addEventListener('click', function () { tutupDialog(popBukti); });
+    $('#pbKirim').addEventListener('click', function (e) { if (e.target.closest('a')) tutupDialog(popBukti); });
   }
 
   // ---- pop-up Panduan Singkat & Arti Istilah --------------------------------
@@ -424,7 +452,7 @@
   /** Kartu lokasi yang tanggalnya belum diumumkan: tanpa kuota & hitung mundur, pendaftaran lewat formulir. */
   function kartuMenyusul(j, node) {
     $('.kj-ikon', node).textContent = j.ikon || '📍';
-    $('h3', node).replaceChildren(h('span', null, j.nama, h('span', { class: 'chip baru-label' }, 'BARU')));
+    $('h3', node).replaceChildren(h('span', null, j.nama, j.ditutup ? null : h('span', { class: 'chip baru-label' }, 'BARU')));
     $('.kj-ket', node).textContent = j.ket || '';
     var chip = $('.kj-status', node);
     chip.classList.add('segera');
@@ -448,8 +476,8 @@
   function tautanKalender(j) {
     var t = j.tanggal.replace(/-/g, '');
     var jam = function (x) { var p = (x || '08:00').split(':'); return ('0' + (p[0] - 7)).slice(-2) + p[1] + '00'; }; // WIB → UTC
-    var detail = 'Bawa KTP asli (dan SIM lama untuk perpanjangan). SIM Baru: kirim bukti ujian teori lewat ' +
-      K.BUKTI_URL + j.kode + '\nInfo: ' + location.href.split('#')[0];
+    var detail = 'Bawa KTP-el asli dan bukti JKN/BPJS Kesehatan aktif (serta SIM lama untuk perpanjangan).' +
+      (j.layanan === 'perpanjangan' ? '' : ' SIM Baru: pada hari layanan, kirim bukti ujian teori lewat ' + tautanBukti(j)) + '\nInfo: ' + location.href.split('#')[0];
     return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('SIM Komunitas – ' + j.nama) +
       '&dates=' + t + 'T' + jam(j.mulai) + 'Z/' + t + 'T' + jam(j.selesai) + 'Z&ctz=Asia/Jakarta&location=' + encodeURIComponent(j.nama + ', Banyuwangi') +
       '&details=' + encodeURIComponent(detail);
@@ -523,8 +551,14 @@
     if (!lahir) { out.replaceChildren(h('div', { class: 'hasil gagal' }, 'Isi tanggal lahir terlebih dahulu.')); fs.lahir.focus(); return; }
     if (per === 'perpanjangan' && !berlaku) { out.replaceChildren(h('div', { class: 'hasil gagal' }, 'Isi tanggal masa berlaku SIM lama (tertera di kartu SIM).')); fs.berlaku.focus(); return; }
 
-    var lokasi = jadwalTerkini.filter(function (j) { return j.status === 'buka'; })[0];
-    var acuan = lokasi ? lokasi.tanggal : kini;
+    // lokasi terdekat yang dibuka untuk jenis permohonan ini (lokasi "Perpanjangan saja" tidak melayani SIM Baru)
+    var cariLokasi = function (jenis) {
+      return jadwalTerkini.filter(function (j) {
+        return (j.status === 'buka' || (j.status === 'menyusul' && j.dibuka !== false)) && (jenis !== 'baru' || j.layanan !== 'perpanjangan');
+      })[0];
+    };
+    var lokasi = cariLokasi(per);
+    var acuan = (lokasi && lokasi.tanggal) || kini;
     var usia = usiaPada(lahir, acuan), min = K.USIA_MIN[gol];
     var blok = [];
 
@@ -533,8 +567,8 @@
       out.replaceChildren(h('div', { class: 'hasil gagal' },
         h('h3', null, 'Belum memenuhi usia minimal'),
         h('p', null, 'Usia minimal SIM ' + gol + ' adalah ' + min + ' tahun. Pada ' + tglPanjang(acuan) + ' usia Anda ' + usia + ' tahun.'),
-        h('p', null, 'Anda bisa mendaftar mulai ' + tglPanjang(ultah) + '. Sambil menunggu, latihan dulu ujian teorinya di bawah. 🙂'),
-        h('div', { class: 'baris-aksi' }, h('a', { class: 'tombol kecil', href: '#teori' }, '📝 Latihan teori'))));
+        h('p', null, 'Anda bisa mendaftar mulai ' + tglPanjang(ultah) + '. ' + (VERSI === 'A' ? 'Sambil menunggu, coba dulu latihan ujian teorinya. 🙂' : '')),
+        VERSI === 'B' ? null : h('div', { class: 'baris-aksi' }, h('a', { class: 'tombol kecil', href: '#teori' }, '📝 Latihan teori'))));
       return;
     }
 
@@ -554,12 +588,15 @@
         h('h3', null, berlaku < kini ? 'SIM lama sudah lewat masa berlaku' : 'SIM lama habis sebelum hari layanan'),
         h('p', null, habisKapan + 'SIM yang sudah lewat masa berlaku tidak bisa diperpanjang, jadi daftarlah sebagai SIM Baru (ikut ujian teori dan praktik).')));
       per = 'baru';
+      lokasi = cariLokasi(per);
     }
 
     var berkas = per === 'baru'
-      ? ['KTP asli, domisili Banyuwangi', 'Screenshot hasil ujian teori via HP (dikirim lewat menu 📤 Kirim Bukti)', 'HP dengan nomor WhatsApp yang dipakai saat mendaftar', 'Kondisi sehat untuk tes kesehatan & psikologi di lokasi', 'Kacamata bila biasa dipakai saat berkendara']
-      : ['KTP asli, domisili Banyuwangi', 'SIM ' + gol + ' lama (asli)', 'HP dengan nomor WhatsApp yang dipakai saat mendaftar', 'Kondisi sehat untuk tes kesehatan & psikologi di lokasi'];
-    var kunciCek = 'cek_' + per + gol, tercentang = ambil(kunciCek, {});
+      ? ['KTP-el asli, domisili Banyuwangi', 'Bukti JKN/BPJS Kesehatan aktif (kartu atau tangkapan layar Mobile JKN)', 'Screenshot hasil ujian teori via HP (dikirim lewat menu 📤 Kirim Bukti pada hari layanan)', 'HP dengan nomor WhatsApp yang dipakai saat mendaftar', 'Kondisi sehat untuk tes kesehatan & psikologi di lokasi', 'Kacamata bila biasa dipakai saat berkendara']
+      : ['KTP-el asli, domisili Banyuwangi', 'SIM ' + gol + ' lama (asli)', 'Bukti JKN/BPJS Kesehatan aktif (kartu atau tangkapan layar Mobile JKN)', 'HP dengan nomor WhatsApp yang dipakai saat mendaftar', 'Kondisi sehat untuk tes kesehatan & psikologi di lokasi'];
+    if (jadiBaru) berkas.push('SIM ' + gol + ' lama yang sudah habis masa berlakunya');
+    var kunciCek = 'cek2_' + per + gol,   // cek2: urutan berkas berubah, centang lama tidak dipakai
+       tercentang = ambil(kunciCek, {});
     var daftarCek = h('ul', { class: 'cek-list' }, berkas.map(function (b, i) {
       var cb = h('input', { type: 'checkbox', onchange: function () { tercentang[i] = this.checked; simpan(kunciCek, tercentang); } });
       cb.checked = !!tercentang[i];
@@ -579,7 +616,7 @@
 
     blok.push(h('div', { class: 'hasil ok' },
       h('h3', null, '✅ Anda bisa ikut: ' + (per === 'baru' ? 'SIM ' + gol + ' Baru' : 'Perpanjangan SIM ' + gol)),
-      h('p', null, lokasi ? 'Lokasi terdekat yang masih dibuka: ' + lokasi.nama + ', ' + tglPanjang(lokasi.tanggal) + '.' : 'Saat ini belum ada lokasi yang membuka pendaftaran. Pantau jadwal di halaman ini.'),
+      h('p', null, lokasi ? 'Lokasi terdekat yang masih dibuka: ' + lokasi.nama + ', ' + (lokasi.tanggal ? tglPanjang(lokasi.tanggal) : 'tanggal diumumkan menyusul') + '.' : 'Saat ini belum ada lokasi yang membuka pendaftaran. Pantau jadwal di halaman ini.'),
       h('p', null, h('b', null, 'Yang perlu disiapkan'), ' (centang bila sudah):'), daftarCek,
       h('p', null, h('b', null, 'Biaya resmi negara (PNBP): ' + rupiah(biaya)), ' — dibayar di loket resmi atau BRIVA (nomor pembayaran Bank BRI), bukan ke perorangan. Pendaftaran gratis.'),
       aksi));
@@ -620,7 +657,7 @@
       ? h('li', { class: 'selesai' }, h('b', null, 'Masuk kuota'), h('small', null, r.keterangan))
       : h('li', { class: 'gagal' }, h('b', null, r.keterangan), h('small', null, 'Hubungi petugas untuk pilihan lokasi lain.')));
     var jl = jadwalTerkini.filter(function (j) { return r.lokasi.toLowerCase().indexOf(j.nama.toLowerCase()) >= 0; })[0] || {};
-    var kodeLok = jl.kode;
+    var hariLayanan = jl.tanggal === hariIni() && jl.status !== 'selesai';
     var gol = /\bA\b/.test(r.sim) ? 'A' : 'C';
     // r.dialihkan / r.berlaku: dari API (PortalPublik.gs). API lama tidak mengirimnya → kartu tetap tampil seperti biasa.
     if (r.permohonan === 'SIM Baru' && r.dialihkan) {
@@ -631,15 +668,15 @@
       tahap.push(h('li', { class: 'selesai' }, h('b', null, 'Tanpa ujian teori & praktik'),
         h('small', null, (r.berlaku ? 'SIM lama berlaku s/d ' + r.berlaku + ' – masih berlaku pada hari layanan.' : 'SIM lama masih berlaku pada hari layanan.'))));
       tahap.push(h('li', { class: 'kini' }, h('b', null, 'Siapkan berkas'),
-        h('small', null, 'KTP-el asli, SIM ' + gol + ' lama (asli), HP dengan nomor WhatsApp pendaftaran. PNBP resmi ' + rupiah(K.PNBP.perpanjangan[gol]) +
+        h('small', null, 'KTP-el asli, SIM ' + gol + ' lama (asli), bukti JKN/BPJS Kesehatan aktif, HP dengan nomor WhatsApp pendaftaran. PNBP resmi ' + rupiah(K.PNBP.perpanjangan[gol]) +
           ' dibayar di loket/BRIVA, ditambah tes kesehatan & psikologi di lokasi.')));
     }
     if (r.permohonan === 'SIM Baru') {
       var st = (r.statusTeori || '').toLowerCase();
       if (st === 'lulus') tahap.push(h('li', { class: 'selesai' }, h('b', null, 'Ujian teori: Lulus' + (r.nilaiTeori ? ' (nilai ' + r.nilaiTeori + ')' : '')), h('small', null, 'Bukti sudah dicek petugas.')));
       else if (st.indexOf('tidak') === 0) tahap.push(h('li', { class: 'gagal' }, h('b', null, 'Ujian teori: Tidak lulus' + (r.nilaiTeori ? ' (nilai ' + r.nilaiTeori + ')' : '')), h('small', null, 'Ikuti ujian ulang, lalu kirim lagi screenshot terbaru dengan nomor WhatsApp yang sama.')));
-      else tahap.push(h('li', { class: 'kini' }, h('b', null, 'Ujian teori: menunggu bukti'), h('small', null, 'Kerjakan ujian teori via HP, lalu kirim screenshot hasilnya.'),
-        kodeLok ? h('a', { class: 'tombol kecil garis', href: K.BUKTI_URL + encodeURIComponent(kodeLok) }, '📤 Kirim bukti teori') : null));
+      else tahap.push(h('li', { class: 'kini' }, h('b', null, 'Ujian teori: menunggu bukti'), h('small', null, 'Kerjakan ujian teori via HP, lalu kirim screenshot hasilnya pada hari layanan.'),
+        hariLayanan ? h('a', { class: 'tombol kecil garis', href: tautanBukti(jl) }, '📤 Kirim bukti teori') : null));
     }
     tahap.push(h('li', { class: 'kini' }, h('b', null, 'Datang ke lokasi'),
       h('small', null, r.lokasi + (jl.mulai ? ' · pukul ' + jl.mulai + '–' + (jl.selesai || '15:00') + ' WIB' : ''))));

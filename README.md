@@ -12,14 +12,14 @@ Alamat setelah aktif: `https://satpasbwi-sim.github.io/sim-komunitas-bwi/`
 | **Cek status** | Masukkan NIK + tanggal lahir → terdaftar / masuk kuota / hasil ujian teori / lokasi | Apps Script, nama disamarkan, percobaan dibatasi |
 | **Latihan teori** | 10 soal acak (Persepsi Bahaya, Wawasan, Pengetahuan) + penjelasan, nilai lulus 70, tombol ke simulasi E-AVIS lengkap | Bank soal **Buku Digital SIM** (`bukusimbwi/simulasi/soal-eavis.json`) |
 | **Usulkan lokasi** | Pengurus pondok/kampus/sekolah/desa/instansi mengusulkan SIM Komunitas di tempatnya; dapat nomor usulan; cadangan lewat WhatsApp bila server tidak menjawab | Apps Script → sheet **`Usulan Lokasi`** (dibuat otomatis) |
-| **Kirim bukti teori** | Tombol muncul otomatis H-1 dan hari H | Halaman `bukusimbwi/bukti/` yang sudah ada |
+| **Kirim bukti teori** | Menu 📤 Kirim Bukti; tombol kirim hanya muncul pada hari layanan (di hari lain tampil keterangan) | Halaman `bukti/` di portal ini (`bukusimbwi/bukti/` hanya meneruskan QR lama) |
 | Tanya jawab, WhatsApp Satpas, peringatan calo, mode gelap, bisa dipasang di layar HP | | |
 
 ## Dua versi portal
 
 | Versi | Untuk | Link untuk dibagikan | Menu |
 |---|---|---|---|
-| **A – SIM Baru & Perpanjangan** | lokasi layanan lengkap | https://satpasbwi-sim.github.io/sim-komunitas-bwi/ | Jadwal · Cek Syarat · Cek Status · Latihan Teori · Latihan Praktik · Usul Lokasi · Tanya Jawab |
+| **A – SIM Baru & Perpanjangan** | lokasi layanan lengkap | https://satpasbwi-sim.github.io/sim-komunitas-bwi/ | Jadwal · Cek Syarat · Cek Status · Kirim Bukti · Latihan Teori · Latihan Praktik · Usul Lokasi · Tanya Jawab |
 | **B – Khusus Perpanjangan** | lokasi perpanjangan saja | https://satpasbwi-sim.github.io/sim-komunitas-bwi/perpanjangan/ | Jadwal · Cek Syarat · Cek Status · Usul Lokasi · Tanya Jawab |
 
 Satu kode, satu data. Versi dipilih dari alamat (`versi.js`): `?versi=perpanjangan` (atau folder `perpanjangan/`) = Versi B, selain itu Versi A.
@@ -44,7 +44,7 @@ Portal hanya menerima angka kuota, dan untuk Cek Status hanya status satu orang 
    - Jalankan sebagai: **Saya**
    - Yang memiliki akses: **Siapa saja**
    → **Terapkan** → salin **URL aplikasi web** (berakhiran `/exec`).
-5. Cek kuota di bagian **`JADWAL`** dan samakan dengan project *Pemilahan & Kuota*. Setiap kali `JADWAL` diubah: **Terapkan → Kelola deployment → Edit → Versi baru**.
+5. Cek kuota di bagian **`JADWAL`** dan samakan dengan project *Kuota Otomatis (v2)*. Setiap kali `JADWAL` diubah: **Terapkan → Kelola deployment → Edit → Versi baru**.
 
 ### 2. Sambungkan portal
 Buka `config.js` dan isi `API_URL: 'https://script.google.com/macros/s/…/exec'`.
@@ -78,12 +78,18 @@ Bila ada yang kurang (misalnya tanggal belum diisi), centang dibatalkan dan alas
 
 Portal berubah paling lambat ±1 menit setelah sheet diubah.
 
+> ⚠️ **Jangan menempel `apps-script/kuota-v2/Kode.gs` ke project v2 begitu saja.** Salinan ini per 5 Nov 2026 dan belum memuat perubahan langsung di project v2 sesudahnya (SMAN 1 Giri & SMK 17 Genteng, `tutup: true`, `PESAN_TUTUP`, dll.). Salin dulu kode terbaru dari editor Apps Script, lalu gabungkan. Lokasi sekolah yang tanggalnya belum ada diatur di `JADWAL_MENYUSUL` (`config.js`).
+
 ## Struktur
 ```
 index.html            halaman
 style.css             tampilan (terang/gelap)
 app.js                logika (tanpa pustaka luar)
-config.js             pengaturan: URL API, formulir, WhatsApp, jadwal cadangan, tarif
+config.js             pengaturan: URL API, formulir, WhatsApp, jadwal cadangan & menyusul, tarif
+bukti/                halaman kirim bukti ujian teori (QR lokasi)
+perpanjangan/         pengalih ke Versi B
+unduhan/              Ketentuan Peserta & Panduan Koordinator (HTML + PDF)
+sw.js                 mode offline; naikkan VERSI setiap ada perubahan tampilan
 apps-script/          kode Apps Script untuk spreadsheet (tidak dijalankan oleh GitHub)
 img/                  ikon & logo SIM Komunitas
 ```
